@@ -1,0 +1,40 @@
+yahoo_ticker,sector,note
+AAL,Industrials,airline
+AAP,Consumer Discretionary,auto parts retail
+ALK,Industrials,airline
+BBWI,Consumer Discretionary,specialty retail
+BIO,Health Care,life science tools
+BWA,Consumer Discretionary,auto parts
+CAG,Consumer Staples,packaged food
+CE,Materials,chemicals
+CPB,Consumer Staples,packaged food
+CZR,Consumer Discretionary,casinos
+DXC,Information Technology,IT services
+EMN,Materials,chemicals
+ENPH,Information Technology,solar equipment
+EPAM,Information Technology,IT services
+ETSY,Consumer Discretionary,online marketplace
+FMC,Materials,agricultural chemicals
+ILMN,Health Care,life science tools
+KMX,Consumer Discretionary,used car retail
+LKQ,Consumer Discretionary,auto parts distribution
+LNC,Financials,life insurance
+LUMN,Communication Services,telecom
+LW,Consumer Staples,packaged food
+MHK,Consumer Discretionary,flooring
+MKTX,Financials,electronic bond trading
+MOH,Health Care,managed care
+MTCH,Communication Services,online dating
+NWL,Consumer Discretionary,household products
+OGN,Health Care,pharmaceuticals
+PAYC,Industrials,payroll software and GICS places it in professional services
+POOL,Consumer Discretionary,pool supplies distribution
+RHI,Industrials,staffing
+SEDG,Information Technology,solar equipment
+TFX,Health Care,medical devices
+VFC,Consumer Discretionary,apparel
+VNO,Real Estate,office property
+WHR,Consumer Discretionary,household appliances
+XRAY,Health Care,dental products
+ZION,Financials,regional bank
+FBIN,Industrials,renamed from FBHS and building products
