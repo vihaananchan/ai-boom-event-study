@@ -1,0 +1,201 @@
+yahoo_ticker,sic,sic_description,method,n_naics,naics4_used,naics_rules,aiie,note,ai_supplier,aiie_z
+A,3826,Laboratory Analytical Instruments,sic4,1,3345,exact,0.8779,,0,0.4821
+AAP,5531,Retail-Auto & Home Supply Stores,hand,1,4413,exact,-0.5935,auto parts stores,0,-1.0408
+ABBV,2834,Pharmaceutical Preparations,sic4,1,3254,exact,0.3094,,0,-0.1063
+ACGL,6331,"Fire, Marine & Casualty Insurance",sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+ACN,7389,"Services-Business Services, NEC",hand,2,5415 5416,exact exact,1.7367,IT and management consulting,0,1.3709
+ADBE,7372,Services-Prepackaged Software,hand,1,5112,exact,1.8772,software publisher,0,1.5163
+ADI,3674,Semiconductors & Related Devices,sic4,1,3344,exact,0.4501,,0,0.0393
+AEE,4931,Electric & Other Services Combined,sic4,2,2211 2212,exact exact,0.1267,,0,-0.2954
+AIG,6331,"Fire, Marine & Casualty Insurance",sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+AJG,6411,"Insurance Agents, Brokers & Service",sic4,1,5242,exact,2.087,,0,1.7335
+ALK,4512,"Air Transportation, Scheduled",sic4,1,4811,exact,-0.384,,0,-0.824
+ALLE,7381,"Services-Detective, Guard & Armored Car Services",sic4,1,5616,exact,-0.4164,,0,-0.8574
+AMAT,3674,Semiconductors & Related Devices,sic4,1,3344,exact,0.4501,,0,0.0393
+AMCR,3990,Miscellaneous Manufacturing Industries,hand,1,3261,exact,-0.9115,plastic packaging,0,-1.3698
+AMT,6798,Real Estate Investment Trusts,hand,1,5310,exact,0.4941,tower real estate,0,0.0849
+AMZN,5961,Retail-Catalog & Mail-Order Houses,sic4,1,4541,exact,0.662,,1,0.2586
+APD,2810,Industrial Inorganic Chemicals,hand,1,3251,exact,-0.3177,industrial gases,0,-0.7553
+APTV,3714,Motor Vehicle Parts & Accessories,hand,1,3363,exact,-0.7299,auto parts,0,-1.1819
+ATO,4924,Natural Gas Distribution,sic4,1,2212,exact,0.2034,,0,-0.216
+AVY,2670,Converted Paper & Paperboard Prods (No Contaners/Boxes),sic3,2,3222 3261,exact exact,-0.8983,,0,-1.3562
+AZO,5531,Retail-Auto & Home Supply Stores,hand,1,4413,exact,-0.5935,auto parts stores,0,-1.0408
+BAC,6021,National Commercial Banks,sic4,2,5221 5222,exact exact,1.9262,,0,1.567
+BBWI,5990,"Retail-Retail Stores, NEC",hand,1,4461,exact,0.4043,beauty and personal care stores,0,-0.008
+BBY,5731,"Retail-Radio, Tv & Consumer Electronics Stores",hand,1,4431,exact,0.5541,electronics retail,0,0.147
+BRK-B,6331,"Fire, Marine & Casualty Insurance",sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+BWA,3714,Motor Vehicle Parts & Accessories,hand,1,3363,exact,-0.7299,auto parts,0,-1.1819
+BXP,6798,Real Estate Investment Trusts,hand,1,5310,exact,0.4941,office real estate,0,0.0849
+C,6021,National Commercial Banks,sic4,2,5221 5222,exact exact,1.9262,,0,1.567
+CAG,2000,Food and Kindred Products,hand,1,3114,exact,-0.9998,packaged and frozen food,0,-1.4612
+CAH,5122,"Wholesale-Drugs, Proprietaries & Druggists' Sundries",hand,1,4242,exact,0.6972,drug wholesaler,0,0.2951
+CB,6331,"Fire, Marine & Casualty Insurance",sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+CCL,4400,Water Transportation,hand,1,4831,exact,-0.5228,cruise lines,0,-0.9676
+CDW,5961,Retail-Catalog & Mail-Order Houses,sic4,1,4541,exact,0.662,,0,0.2586
+CFG,6022,State Commercial Banks,sic4,2,5221 5222,exact exact,1.9262,,0,1.567
+CHRW,4731,Arrangement of  Transportation of  Freight & Cargo,hand,1,4885,exact,0.8798,freight arrangement,0,0.484
+CHTR,4841,Cable & Other Pay Television Services,hand,1,5170,exact,0.1724,cable and broadband provider,0,-0.248
+CI,6324,Hospital & Medical Service Plans,sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+CL,2844,"Perfumes, Cosmetics & Other Toilet Preparations",sic4,1,3256,exact,-0.4082,,0,-0.849
+CLX,2842,"Specialty Cleaning, Polishing and Sanitation Preparations",sic4,1,3256,exact,-0.4082,,0,-0.849
+CMG,5812,Retail-Eating  Places,hand,1,7225,exact,-0.7725,restaurants,0,-1.226
+CMI,3510,Engines & Turbines,hand,1,3336,exact,-0.0731,engines,0,-0.5022
+CNP,4911,Electric Services,sic4,1,2211,exact,0.05,,0,-0.3748
+COO,3851,Ophthalmic Goods,sic4,1,3391,exact,0.0139,,0,-0.4121
+COST,5331,Retail-Variety Stores,sic4,1,4529,exact,0.2701,,0,-0.147
+CPRT,5500,Retail-Auto Dealers & Gasoline Stations,hand,1,4251,exact,1.0623,online vehicle auctions,0,0.673
+CSCO,3576,Computer Communications Equipment,hand,1,3342,exact,0.9911,networking equipment,0,0.5993
+CSGP,7389,"Services-Business Services, NEC",hand,1,5191,exact,1.7196,online property listings and data,0,1.3532
+CVX,2911,Petroleum Refining,sic4,1,3241,exact,-0.4348,,0,-0.8765
+D,4911,Electric Services,sic4,1,2211,exact,0.05,,0,-0.3748
+DD,2821,"Plastic Materials, Synth Resins & Nonvulcan Elastomers",sic4,1,3252,exact,-0.3177,,0,-0.7553
+DE,3523,Farm Machinery & Equipment,hand,1,3331,exact,-0.2271,farm and construction machinery,0,-0.6615
+DG,5331,Retail-Variety Stores,sic4,1,4529,exact,0.2701,,0,-0.147
+DIS,7990,Services-Miscellaneous Amusement & Recreation,hand,3,5121 5151 7131,exact exact exact,0.5047,studios and networks and theme parks,0,0.0958
+DLTR,5331,Retail-Variety Stores,sic4,1,4529,exact,0.2701,,0,-0.147
+DOW,2821,"Plastic Materials, Synth Resins & Nonvulcan Elastomers",sic4,1,3252,exact,-0.3177,,0,-0.7553
+DTE,4911,Electric Services,sic4,1,2211,exact,0.05,,0,-0.3748
+DUK,4931,Electric & Other Services Combined,sic4,2,2211 2212,exact exact,0.1267,,0,-0.2954
+DVN,1311,Crude Petroleum & Natural Gas,sic4,1,2111,exact,0.4489,,0,0.0381
+DXC,7374,Services-Computer Processing & Data Preparation,sic4,1,5182,exact,1.6543,,0,1.2856
+DXCM,3841,Surgical & Medical Instruments & Apparatus,hand,1,3391,exact,0.0139,medical devices,0,-0.4121
+ED,4931,Electric & Other Services Combined,sic4,2,2211 2212,exact exact,0.1267,,0,-0.2954
+EFX,7320,"Services-Consumer Credit Reporting, Collection Agencies",hand,1,5614,exact,1.8807,credit reporting,0,1.52
+EIX,4911,Electric Services,sic4,1,2211,exact,0.05,,0,-0.3748
+ELV,6324,Hospital & Medical Service Plans,sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+EMN,2821,"Plastic Materials, Synth Resins & Nonvulcan Elastomers",sic4,1,3252,exact,-0.3177,,0,-0.7553
+ENPH,3674,Semiconductors & Related Devices,sic4,1,3344,exact,0.4501,,0,0.0393
+EQT,1311,Crude Petroleum & Natural Gas,sic4,1,2111,exact,0.4489,,0,0.0381
+EXPE,4700,Transportation Services,hand,1,5615,exact,1.7788,online travel agency,0,1.4144
+F,3711,Motor Vehicles & Passenger Car Bodies,hand,1,3361,exact,-0.4569,motor vehicles,0,-0.8994
+FDS,7370,"Services-Computer Programming, Data Processing, Etc.",hand,1,5182,exact,1.6543,financial data and analytics,0,1.2856
+FDX,4513,Air Courier Services,sic4,1,4921,exact,-1.2994,,0,-1.7714
+FE,4911,Electric Services,sic4,1,2211,exact,0.05,,0,-0.3748
+FITB,6022,State Commercial Banks,sic4,2,5221 5222,exact exact,1.9262,,0,1.567
+CPAY,7389,"Services-Business Services, NEC",hand,1,5223,exact,1.8012,payments,0,1.4376
+FMC,2800,Chemicals & Allied Products,hand,1,3253,exact,-0.3177,crop chemicals,0,-0.7553
+FOXA,4833,Television Broadcasting Stations,sic4,1,5151,exact,1.3305,,0,0.9505
+FTV,3823,"Industrial Instruments For Measurement, Display, and Control",sic4,1,3345,exact,0.8779,,0,0.4821
+GD,3730,Ship & Boat Building & Repairing,hand,2,3364 3366,exact exact,-0.2633,aerospace and ships,0,-0.699
+GE,3600,Electronic & Other Electrical Equipment (No Computer Equip),hand,2,3364 3336,exact exact,0.1001,aerospace engines and power,0,-0.3229
+GL,6311,Life Insurance,sic4,1,5241,exact,1.9764,,0,1.6189
+GLW,3357,Drawing & Insulating of  Nonferrous Wire,hand,1,3270,exact,-1.085,glass and optical fibre,0,-1.5495
+GOOGL,7370,"Services-Computer Programming, Data Processing, Etc.",hand,1,5191,exact,1.7196,internet search and advertising,1,1.3532
+GPC,5013,Wholesale-Motor Vehicle Supplies & New Parts,hand,1,4231,exact,-0.1337,auto parts distribution,0,-0.5649
+GPN,7389,"Services-Business Services, NEC",hand,1,5223,exact,1.8012,payment processing,0,1.4376
+GS,6211,"Security Brokers, Dealers & Flotation Companies",sic4,2,5231 5239,exact exact,2.1048,,0,1.7519
+GWW,5000,Wholesale-Durable Goods,hand,1,4238,exact,0.2635,industrial supplies distribution,0,-0.1538
+HBAN,6021,National Commercial Banks,sic4,2,5221 5222,exact exact,1.9262,,0,1.567
+HCA,8062,"Services-General Medical & Surgical Hospitals, NEC",sic4,1,6221,exact,0.5981,,0,0.1925
+HIG,6331,"Fire, Marine & Casualty Insurance",sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+HII,3730,Ship & Boat Building & Repairing,hand,1,3366,exact,-0.7998,shipbuilding,0,-1.2543
+HPE,3570,Computer & office Equipment,hand,1,3341,exact,1.3977,servers and computers,1,1.0201
+HSY,2060,Sugar & Confectionery Products,sic3,2,3113 3119,exact exact,-0.7963,,0,-1.2506
+HUM,6324,Hospital & Medical Service Plans,sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+HWM,3350,Rolling Drawing & Extruding of  Nonferrous Metals,hand,1,3364,exact,0.2732,aerospace components,0,-0.1437
+IDXX,2835,In Vitro & In Vivo Diagnostic Substances,sic4,1,3254,exact,0.3094,,0,-0.1063
+IEX,3561,Pumps & Pumping Equipment,sic4,1,3339,exact,-0.2271,,0,-0.6615
+ILMN,3826,Laboratory Analytical Instruments,sic4,1,3345,exact,0.8779,,0,0.4821
+INCY,8731,Services-Commercial Physical & Biological Research,hand,1,3254,exact,0.3094,biotech drug maker,0,-0.1063
+INTC,3674,Semiconductors & Related Devices,sic4,1,3344,exact,0.4501,,1,0.0393
+INVH,6510,Real Estate Operators (No Developers) & Lessors,hand,1,5310,exact,0.4941,single family rental homes,0,0.0849
+IT,8741,Services-Management Services,hand,1,5416,exact,1.7225,research and advisory,0,1.3562
+ITW,3560,General Industrial Machinery & Equipment,hand,1,3339,exact,-0.2271,diversified industrial machinery,0,-0.6615
+JNJ,2834,Pharmaceutical Preparations,sic4,1,3254,exact,0.3094,,0,-0.1063
+JPM,6021,National Commercial Banks,sic4,2,5221 5222,exact exact,1.9262,,0,1.567
+KEYS,3823,"Industrial Instruments For Measurement, Display, and Control",sic4,1,3345,exact,0.8779,,0,0.4821
+KIM,6798,Real Estate Investment Trusts,hand,1,5310,exact,0.4941,shopping centre real estate,0,0.0849
+KMI,4922,Natural Gas Transmission,sic4,1,4862,exact,-0.3575,,0,-0.7965
+KR,5411,Retail-Grocery Stores,hand,1,4451,exact,-0.1878,grocery stores,0,-0.6209
+L,6331,"Fire, Marine & Casualty Insurance",sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+LH,8071,Services-Medical Laboratories,sic4,1,6215,exact,0.6569,,0,0.2534
+LIN,2810,Industrial Inorganic Chemicals,hand,1,3251,exact,-0.3177,industrial gases,0,-0.7553
+LLY,2834,Pharmaceutical Preparations,sic4,1,3254,exact,0.3094,,0,-0.1063
+LMT,3760,Guided Missiles & Space Vehicles & Parts,hand,1,3364,exact,0.2732,aerospace and defence,0,-0.1437
+LNC,6311,Life Insurance,sic4,1,5241,exact,1.9764,,0,1.6189
+LRCX,3559,"Special Industry Machinery, NEC",hand,1,3332,exact,-0.2271,chip equipment,0,-0.6615
+LW,2030,"Canned, Frozen & Preservd Fruit, Veg & Food Specialties",sic3,3,3112 3114 3119,exact exact exact,-0.8786,,0,-1.3358
+MAA,6798,Real Estate Investment Trusts,hand,1,5310,exact,0.4941,apartment real estate,0,0.0849
+MAR,7011,Hotels & Motels,sic4,1,7211,exact,-0.5285,,0,-0.9735
+MAS,3430,"Heating Equip, Except Elec & Warm Air; & Plumbing Fixtures",sic3,2,3329 3334,exact exact,-0.426,,0,-0.8674
+MCHP,3674,Semiconductors & Related Devices,sic4,1,3344,exact,0.4501,,0,0.0393
+MET,6311,Life Insurance,sic4,1,5241,exact,1.9764,,0,1.6189
+MHK,2273,Carpets & Rugs,sic4,1,3141,exact,-1.2109,,0,-1.6797
+MKC,2090,Miscellaneous Food Preparations & Kindred Products,hand,1,3119,exact,-0.8497,spices and flavourings,0,-1.3059
+MMM,3841,Surgical & Medical Instruments & Apparatus,sic4,2,3329 3391,exact exact,-0.3055,,0,-0.7427
+MOS,2870,Agricultural Chemicals,sic3,1,3253,exact,-0.3177,,0,-0.7553
+MPWR,3674,Semiconductors & Related Devices,sic4,1,3344,exact,0.4501,,0,0.0393
+MSCI,7389,"Services-Business Services, NEC",hand,1,5191,exact,1.7196,index and analytics provider,0,1.3532
+MSI,3663,Radio & Tv Broadcasting & Communications Equipment,sic4,1,3342,exact,0.9911,,0,0.5993
+MTCH,7370,"Services-Computer Programming, Data Processing, Etc.",hand,1,5191,exact,1.7196,online dating platform,0,1.3532
+MU,3674,Semiconductors & Related Devices,sic4,1,3344,exact,0.4501,,1,0.0393
+NFLX,7841,Services-Video Tape Rental,hand,1,5121,exact,0.4131,video streaming,0,0.001
+NRG,4911,Electric Services,sic4,1,2211,exact,0.05,,0,-0.3748
+NVDA,3674,Semiconductors & Related Devices,sic4,1,3344,exact,0.4501,,1,0.0393
+NXPI,3674,Semiconductors & Related Devices,sic4,1,3344,exact,0.4501,,0,0.0393
+O,6798,Real Estate Investment Trusts,hand,1,5310,exact,0.4941,net lease real estate,0,0.0849
+ODFL,4213,Trucking (No Local),sic4,2,4841 4842,exact exact,-1.5392,,0,-2.0195
+OGN,2834,Pharmaceutical Preparations,sic4,1,3254,exact,0.3094,,0,-0.1063
+OKE,4923,Natural Gas Transmisison & Distribution,sic4,2,2212 4862,exact exact,-0.077,,0,-0.5062
+OMC,7311,Services-Advertising Agencies,sic4,1,5418,exact,1.2819,,0,0.9002
+ORCL,7372,Services-Prepackaged Software,hand,1,5112,exact,1.8772,software publisher,1,1.5163
+ORLY,5531,Retail-Auto & Home Supply Stores,hand,1,4413,exact,-0.5935,auto parts stores,0,-1.0408
+PCG,4931,Electric & Other Services Combined,sic4,2,2211 2212,exact exact,0.1267,,0,-0.2954
+PFE,2834,Pharmaceutical Preparations,sic4,1,3254,exact,0.3094,,0,-0.1063
+PG,2840,"Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",sic3,1,3256,exact,-0.4082,,0,-0.849
+PGR,6331,"Fire, Marine & Casualty Insurance",sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+PH,3490,Miscellaneous Fabricated Metal Products,hand,1,3339,exact,-0.2271,motion control equipment,0,-0.6615
+PHM,1531,Operative Builders,hand,1,2361,exact,-0.7264,homebuilder,0,-1.1783
+PKG,2650,Paperboard Containers & Boxes,sic3,1,3222,exact,-0.8851,,0,-1.3426
+RVTY,3826,Laboratory Analytical Instruments,sic4,1,3345,exact,0.8779,,0,0.4821
+PM,2111,Cigarettes,sic4,1,3122,exact,-0.9706,,0,-1.431
+PNC,6021,National Commercial Banks,sic4,2,5221 5222,exact exact,1.9262,,0,1.567
+PNW,4911,Electric Services,sic4,1,2211,exact,0.05,,0,-0.3748
+PPG,2851,"Paints, Varnishes, Lacquers, Enamels & Allied Prods",sic4,1,3255,exact,-0.4082,,0,-0.849
+PRU,6311,Life Insurance,sic4,1,5241,exact,1.9764,,0,1.6189
+PSA,6798,Real Estate Investment Trusts,hand,1,5310,exact,0.4941,storage real estate,0,0.0849
+PWR,1731,Electrical Work,sic4,1,2382,exact,-0.9265,,0,-1.3854
+REGN,2834,Pharmaceutical Preparations,sic4,1,3254,exact,0.3094,,0,-0.1063
+RF,6021,National Commercial Banks,sic4,2,5221 5222,exact exact,1.9262,,0,1.567
+RHI,7363,Services-Help Supply Services,sic4,1,5613,exact,-0.5981,,0,-1.0455
+RMD,3841,Surgical & Medical Instruments & Apparatus,hand,1,3391,exact,0.0139,medical devices,0,-0.4121
+ROL,7340,Services-To Dwellings & Other Buildings,sic3,1,5617,exact,-1.612,,0,-2.0949
+RTX,3724,Aircraft Engines & Engine Parts,hand,1,3364,exact,0.2732,aerospace and defence,0,-0.1437
+SJM,2033,"Canned, Fruits, Veg, Preserves, Jams & Jellies",sic4,1,3114,exact,-0.9998,,0,-1.4612
+SLB,1389,"Oil & Gas Field Services, NEC",hand,1,2131,exact,-1.1036,oil field services,0,-1.5686
+SNA,3420,"Cutlery, Handtools & General Hardware",hand,1,3322,exact,-0.6249,hand tools,0,-1.0732
+SPG,6798,Real Estate Investment Trusts,hand,1,5310,exact,0.4941,mall real estate,0,0.0849
+STZ,2080,Beverages,hand,1,3121,exact,-0.5721,beverages,0,-1.0186
+SYF,6199,Finance Services,hand,1,5222,exact,2.0513,consumer lending,0,1.6965
+TDG,3728,"Aircraft Parts & Auxiliary Equipment, NEC",hand,1,3364,exact,0.2732,aerospace components,0,-0.1437
+TDY,3812,"Search, Detection, Navigation, Guidance, Aeronautical Sys",sic4,1,3345,exact,0.8779,,0,0.4821
+TECH,2836,"Biological Products, (No Diagnostic Substances)",sic4,1,3254,exact,0.3094,,0,-0.1063
+TFX,3841,Surgical & Medical Instruments & Apparatus,hand,1,3391,exact,0.0139,medical devices,0,-0.4121
+TJX,5651,Retail-Family Clothing Stores,sic4,1,4481,exact,0.5698,,0,0.1632
+TMUS,4812,Radiotelephone Communications,sic4,2,5172 5173,exact exact,0.1724,,0,-0.248
+TPR,3100,Leather & Leather Products,hand,1,3169,exact,-0.825,leather goods,0,-1.2804
+TRMB,3829,"Measuring & Controlling Devices, NEC",hand,1,3345,exact,0.8779,positioning and measuring instruments,0,0.4821
+TROW,6282,Investment Advice,sic4,1,5239,exact,2.1048,,0,1.7519
+TXN,3674,Semiconductors & Related Devices,sic4,1,3344,exact,0.4501,,0,0.0393
+TXT,3720,Aircraft & Parts,hand,1,3364,exact,0.2732,aircraft,0,-0.1437
+TYL,7372,Services-Prepackaged Software,hand,1,5112,exact,1.8772,software publisher,0,1.5163
+UHS,8062,"Services-General Medical & Surgical Hospitals, NEC",sic4,1,6221,exact,0.5981,,0,0.1925
+ULTA,5990,"Retail-Retail Stores, NEC",hand,1,4461,exact,0.4043,beauty and personal care stores,0,-0.008
+UNH,6324,Hospital & Medical Service Plans,sic4,2,5241 5251,exact exact,2.0145,,0,1.6584
+UPS,4210,Trucking & Courier Services (No Air),hand,1,4921,exact,-1.2994,parcel delivery,0,-1.7714
+URI,7359,"Services-Equipment Rental & Leasing, NEC",hand,1,5324,exact,-0.2709,equipment rental,0,-0.7068
+USB,6021,National Commercial Banks,sic4,2,5221 5222,exact exact,1.9262,,0,1.567
+VFC,2320,"Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",sic3,2,3152 3159,exact exact,-0.9768,,0,-1.4374
+VICI,6798,Real Estate Investment Trusts,hand,1,5310,exact,0.4941,casino real estate,0,0.0849
+VLO,2911,Petroleum Refining,sic4,1,3241,exact,-0.4348,,0,-0.8765
+VMC,1400,Mining & Quarrying of  Nonmetallic Minerals (No Fuels),hand,1,2123,exact,-1.2194,quarrying,0,-1.6885
+VNO,6798,Real Estate Investment Trusts,hand,1,5310,exact,0.4941,office real estate,0,0.0849
+VTRS,2834,Pharmaceutical Preparations,sic4,1,3254,exact,0.3094,,0,-0.1063
+WAB,3743,Railroad Equipment,hand,1,3365,exact,-0.7924,rail equipment,0,-1.2466
+WEC,4931,Electric & Other Services Combined,sic4,2,2211 2212,exact exact,0.1267,,0,-0.2954
+WELL,6798,Real Estate Investment Trusts,hand,1,5310,exact,0.4941,healthcare real estate,0,0.0849
+WFC,6021,National Commercial Banks,sic4,2,5221 5222,exact exact,1.9262,,0,1.567
+WHR,3630,Household Appliances,hand,1,3352,exact,-0.1023,household appliances,0,-0.5324
+WMB,4922,Natural Gas Transmission,sic4,1,4862,exact,-0.3575,,0,-0.7965
+WST,3841,Surgical & Medical Instruments & Apparatus,hand,1,3391,exact,0.0139,medical devices,0,-0.4121
+WYNN,7011,Hotels & Motels,sic4,1,7211,exact,-0.5285,,0,-0.9735

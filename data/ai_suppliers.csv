@@ -1,0 +1,12 @@
+yahoo_ticker,ai_supplier,note
+NVDA,1,designs the chips used to train and run AI models
+MU,1,makes the memory chips used in AI servers
+INTC,1,makes processors and AI accelerators
+HPE,1,sells servers and high performance computing systems
+ORCL,1,sells cloud computing used to train and run models
+GOOGL,1,sells cloud computing and builds its own models
+AMZN,1,sells cloud computing and AI services through its cloud arm
+AMAT,0,borderline. sells equipment to chip makers but not chips
+LRCX,0,borderline. sells equipment to chip makers but not chips
+CSCO,0,borderline. sells data centre networking but not compute
+MPWR,0,borderline. power chips used in servers among many other uses
