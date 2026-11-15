@@ -1,0 +1,7 @@
+event,day0,firms_in_sample,enough_estimation_days,valid_primary_car,valid_wide_car,estimation_days_kept,market_car_primary
+chatgpt,2022-11-30,198,198,198,198,120,0.010991
+gpt4,2023-03-14,198,198,198,198,113,0.016038
+nvidia,2023-05-25,198,198,198,198,106,0.015715
+deepseek,2025-01-27,198,198,198,198,120,-0.004766
+cowork,2026-02-03,198,198,198,198,120,-0.006032
+astra,2026-09-03,198,198,198,198,120,-0.003861

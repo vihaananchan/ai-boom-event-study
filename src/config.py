@@ -12,7 +12,7 @@ SAMPLE_SIZE = 200
 
 MARKET_TICKER = "^GSPC"
 PRICE_START = "2022-03-01"
-PRICE_END = "2026-11-14"
+PRICE_END = "2026-11-15"
 
 # Estimation window in trading days relative to day 0, and event windows.
 EST_START, EST_END = -130, -11
