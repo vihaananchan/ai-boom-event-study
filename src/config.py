@@ -12,7 +12,7 @@ SAMPLE_SIZE = 200
 
 MARKET_TICKER = "^GSPC"
 PRICE_START = "2022-03-01"
-PRICE_END = "2026-11-17"
+PRICE_END = "2026-11-18"
 
 # Estimation window in trading days relative to day 0, and event windows.
 EST_START, EST_END = -130, -11
@@ -21,7 +21,6 @@ MASK_WINDOW = (-1, 5)
 MIN_EST_OBS = 100
 
 N_PLACEBO = 500
-PLACEBO_FIRST = "2022-06-01"
 
 EVENTS = [
     {"id": "chatgpt", "label": "ChatGPT release", "day0": "2022-11-30"},
@@ -34,3 +33,4 @@ EVENTS = [
 
 LLM_MODEL = "claude-sonnet-5-5"
 LLM_RUNS = 3
+PLACEBO_MARGIN = 10
