@@ -1,0 +1,37 @@
+# Ledger chart style. Colours and rules follow the palette used across these projects.
+font.family: Inter
+font.size: 8.5
+text.color: 0F1B2D
+figure.facecolor: FFFFFF
+figure.dpi: 150
+axes.facecolor: FFFFFF
+axes.edgecolor: CFCCC4
+axes.linewidth: 0.8
+axes.labelcolor: 4A5568
+axes.labelsize: 8.5
+axes.titlesize: 9.5
+axes.titleweight: 600
+axes.titlelocation: left
+axes.titlepad: 8
+axes.titlecolor: 0F1B2D
+axes.spines.top: False
+axes.spines.right: False
+axes.axisbelow: True
+axes.grid: True
+grid.color: E4E2DC
+grid.linewidth: 0.6
+axes.prop_cycle: cycler('color', ['2B6CB0', 'B8801A', '13A08C', 'C05621', '6B5FB5', '6F8A1F'])
+xtick.color: 4A5568
+ytick.color: 4A5568
+xtick.major.size: 3
+ytick.major.size: 0
+xtick.major.width: 0.8
+lines.linewidth: 2
+patch.linewidth: 0
+legend.frameon: False
+legend.fontsize: 8
+legend.labelcolor: 0F1B2D
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.facecolor: FFFFFF
+pdf.fonttype: 42

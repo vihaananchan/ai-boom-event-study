@@ -12,7 +12,7 @@ SAMPLE_SIZE = 200
 
 MARKET_TICKER = "^GSPC"
 PRICE_START = "2022-03-01"
-PRICE_END = "2026-11-18"
+PRICE_END = "2026-11-20"
 
 # Estimation window in trading days relative to day 0, and event windows.
 EST_START, EST_END = -130, -11
@@ -34,3 +34,9 @@ EVENTS = [
 LLM_MODEL = "claude-sonnet-5-5"
 LLM_RUNS = 3
 PLACEBO_MARGIN = 10
+
+FIGURE_COLOURS = {
+    "blue": "#2B6CB0", "gold": "#B8801A", "teal": "#13A08C",
+    "rust": "#C05621", "violet": "#6B5FB5", "olive": "#6F8A1F",
+    "mid": "#E9E7E2", "ink": "#0F1B2D", "ink2": "#4A5568", "ink3": "#7B8494",
+}
