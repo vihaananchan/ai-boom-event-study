@@ -88,3 +88,94 @@ def coefficient_chart(window="primary"):
 
 
 mpl.rcParams["axes.unicode_minus"] = True
+
+
+def hml_chart(window="primary"):
+    """High minus low CAR for each event, against the spread of placebo dates."""
+    hml = pd.read_csv(DATA / "hml_results.csv")
+    hml = hml[hml["window"] == window].set_index("event").reindex([e["id"] for e in EVENTS])
+    placebo = pd.read_csv(DATA / "placebo_hml.csv")[f"car_{window}"]
+    lo, hi = placebo.quantile([0.025, 0.975])
+    fig, ax = plt.subplots(figsize=(6.4, 3.3))
+    x = np.arange(len(hml))
+    ax.axhspan(lo, hi, color=C["mid"], zorder=0, lw=0)
+    ax.text(len(hml) - 0.45, hi, "95% of 500 placebo dates", ha="right", va="bottom", fontsize=7.5, color=C["ink3"])
+    colours = [C["blue"] if v >= 0 else C["rust"] for v in hml["car_diff"]]
+    ax.bar(x, hml["car_diff"], width=0.5, color=colours, zorder=2)
+    ax.errorbar(x, hml["car_diff"], yerr=1.96 * hml["se_diff"], fmt="none", ecolor=C["ink"], elinewidth=0.9, capsize=2.5, zorder=3)
+    for xi, v, se in zip(x, hml["car_diff"], hml["se_diff"], strict=True):
+        up = v >= 0
+        ax.text(xi + 0.29, v + (1.96 * se + 0.002) * (1 if up else -1), f"{v * 100:+.1f}%".replace("-", "−"),
+                ha="left", va="bottom" if up else "top", fontsize=8, color=C["ink"])
+    ax.axhline(0, color=C["ink2"], lw=0.8, zorder=3)
+    ax.set_xticks(x, [EVENT_LABEL[i].replace(" ", "\n", 1) for i in hml.index], fontsize=8)
+    ax.grid(axis="x", visible=False)
+    ax.yaxis.set_major_formatter(pct(digits=0))
+    ax.set_ylabel("High minus low CAR, day 0 to +3")
+    fig.tight_layout()
+    return fig
+
+
+def placebo_chart(window="primary"):
+    """Spread of the high minus low CAR on random dates, with the six events marked."""
+    hml = pd.read_csv(DATA / "hml_results.csv")
+    hml = hml[hml["window"] == window].set_index("event").reindex([e["id"] for e in EVENTS])
+    placebo = pd.read_csv(DATA / "placebo_hml.csv")[f"car_{window}"]
+    fig, ax = plt.subplots(figsize=(6.4, 3.0))
+    ax.hist(placebo, bins=36, color=C["blue"], alpha=0.35, zorder=2)
+    top = ax.get_ylim()[1]
+    for k, (ev, v) in enumerate(hml["car_diff"].items()):
+        colour = C["blue"] if v >= 0 else C["rust"]
+        ax.plot([v, v], [0, top * (0.62 + 0.06 * (k % 3))], color=colour, lw=2, zorder=3)
+        ax.text(v, top * (0.64 + 0.06 * (k % 3)), EVENT_LABEL[ev].split(" ")[0], ha="center", va="bottom", fontsize=7.5, color=C["ink"])
+    ax.set_ylim(0, top * 1.12)
+    ax.grid(axis="x", visible=False)
+    ax.xaxis.set_major_formatter(pct(digits=0))
+    ax.set_xlabel("High minus low CAR, day 0 to +3")
+    ax.set_ylabel("Placebo dates")
+    fig.tight_layout()
+    return fig
+
+
+def path_chart(groups):
+    """Average cumulative abnormal return from day -1 to +5 for the high and low exposure groups."""
+    car = pd.read_csv(DATA / "car_firms.csv")
+    days = list(range(-1, 6))
+    cols = [f"ar_{d:+d}" for d in days]
+    fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.4), sharex=True)
+    for ax, e in zip(axes.flat, EVENTS, strict=True):
+        d = car[car["event"] == e["id"]].dropna(subset=cols).set_index("yahoo_ticker")
+        for label, colour in (("High exposure", C["blue"]), ("Low exposure", C["gold"])):
+            members = groups[label].intersection(d.index)
+            ax.plot(days, d.loc[members, cols].mean().cumsum().to_numpy(), color=colour, label=label)
+        ax.axhline(0, color=C["ink2"], lw=0.8)
+        ax.axvline(0, color=C["line"] if "line" in C else C["mid"], lw=0.8)
+        ax.set_title(EVENT_LABEL[e["id"]], fontsize=8.5, loc="left")
+        ax.yaxis.set_major_formatter(pct(digits=0))
+        ax.grid(axis="x", visible=False)
+    for ax in axes[1]:
+        ax.set_xlabel("Trading days from day 0")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncols=2, bbox_to_anchor=(0.5, -0.04))
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    return fig
+
+
+def llm_chart():
+    """Language model rating against the AIIE score."""
+    exp = pd.read_csv(DATA / "exposure.csv")
+    llm = pd.read_csv(DATA / "llm_rating.csv")
+    d = exp.merge(llm, on="yahoo_ticker")
+    rng = np.random.default_rng(1)
+    jitter = rng.uniform(-0.14, 0.14, len(d))
+    fig, ax = plt.subplots(figsize=(6.4, 3.2))
+    for flag, label, colour in ((0, "Other firms", C["blue"]), (1, "AI suppliers", C["gold"])):
+        m = d["ai_supplier"] == flag
+        ax.scatter(d.loc[m, "llm_median"] + jitter[m], d.loc[m, "aiie"], s=16, color=colour, alpha=0.85, label=label, lw=0)
+    ax.set_xticks([1, 2, 3, 4, 5])
+    ax.set_xlabel("Language model rating (median of three runs)")
+    ax.set_ylabel("AIIE score")
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="lower right")
+    fig.tight_layout()
+    return fig
