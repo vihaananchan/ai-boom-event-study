@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import font_manager
+from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter
 
 from src.config import DATA, EVENTS, ROOT
@@ -99,14 +100,16 @@ def hml_chart(window="primary"):
     fig, ax = plt.subplots(figsize=(6.4, 3.3))
     x = np.arange(len(hml))
     ax.axhspan(lo, hi, color=C["mid"], zorder=0, lw=0)
-    ax.text(len(hml) - 0.45, hi, "95% of 500 placebo dates", ha="right", va="bottom", fontsize=7.5, color=C["ink3"])
+    ax.legend(handles=[Patch(facecolor=C["mid"], label="Range holding 95% of 500 placebo dates")], loc="lower left")
     colours = [C["blue"] if v >= 0 else C["rust"] for v in hml["car_diff"]]
     ax.bar(x, hml["car_diff"], width=0.5, color=colours, zorder=2)
     ax.errorbar(x, hml["car_diff"], yerr=1.96 * hml["se_diff"], fmt="none", ecolor=C["ink"], elinewidth=0.9, capsize=2.5, zorder=3)
     for xi, v, se in zip(x, hml["car_diff"], hml["se_diff"], strict=True):
         up = v >= 0
-        ax.text(xi + 0.29, v + (1.96 * se + 0.002) * (1 if up else -1), f"{v * 100:+.1f}%".replace("-", "−"),
-                ha="left", va="bottom" if up else "top", fontsize=8, color=C["ink"])
+        edge = v + (1.96 * se + 0.003) * (1 if up else -1)
+        ax.text(xi, edge, f"{v * 100:+.1f}%".replace("-", "\u2212"), ha="center", va="bottom" if up else "top",
+                fontsize=8, color=C["ink"])
+    ax.set_ylim(-0.098, 0.05)
     ax.axhline(0, color=C["ink2"], lw=0.8, zorder=3)
     ax.set_xticks(x, [EVENT_LABEL[i].replace(" ", "\n", 1) for i in hml.index], fontsize=8)
     ax.grid(axis="x", visible=False)
@@ -124,11 +127,16 @@ def placebo_chart(window="primary"):
     fig, ax = plt.subplots(figsize=(6.4, 3.0))
     ax.hist(placebo, bins=36, color=C["blue"], alpha=0.35, zorder=2)
     top = ax.get_ylim()[1]
-    for k, (ev, v) in enumerate(hml["car_diff"].items()):
+    ranked = hml["car_diff"].sort_values()
+    for k, (ev, v) in enumerate(ranked.items()):
         colour = C["blue"] if v >= 0 else C["rust"]
-        ax.plot([v, v], [0, top * (0.62 + 0.06 * (k % 3))], color=colour, lw=2, zorder=3)
-        ax.text(v, top * (0.64 + 0.06 * (k % 3)), EVENT_LABEL[ev].split(" ")[0], ha="center", va="bottom", fontsize=7.5, color=C["ink"])
-    ax.set_ylim(0, top * 1.12)
+        height = top * (1.12 + 0.14 * (k % 3))
+        ax.plot([v, v], [0, height], color=colour, lw=2, zorder=3)
+        side = {0: "center", 1: "right", 2: "left", 3: "right", 4: "left", 5: "center"}[k]
+        pad = 0.0 if side == "center" else (-0.06 if side == "right" else 0.06)
+        ax.text(v + pad * 0.01, height + top * 0.03, EVENT_LABEL[ev].split(" ")[0].replace("-R1", ""), ha=side, va="bottom", fontsize=7.5, color=C["ink"])
+    ax.set_ylim(0, top * 1.62)
+    ax.set_yticks([0, 20, 40, 60])
     ax.grid(axis="x", visible=False)
     ax.xaxis.set_major_formatter(pct(digits=0))
     ax.set_xlabel("High minus low CAR, day 0 to +3")
@@ -149,9 +157,10 @@ def path_chart(groups):
             members = groups[label].intersection(d.index)
             ax.plot(days, d.loc[members, cols].mean().cumsum().to_numpy(), color=colour, label=label)
         ax.axhline(0, color=C["ink2"], lw=0.8)
-        ax.axvline(0, color=C["line"] if "line" in C else C["mid"], lw=0.8)
+        ax.axvline(0, color=C["mid"], lw=1.0)
         ax.set_title(EVENT_LABEL[e["id"]], fontsize=8.5, loc="left")
-        ax.yaxis.set_major_formatter(pct(digits=0))
+        ax.yaxis.set_major_formatter(pct(digits=1))
+        ax.set_xticks(days)
         ax.grid(axis="x", visible=False)
     for ax in axes[1]:
         ax.set_xlabel("Trading days from day 0")

@@ -46,6 +46,9 @@ def portfolio_test(resid, car, window_len, high, low):
         out[f"se_{key}"] = se
         out[f"t_{key}"] = t
         out[f"p_{key}"] = 2 * stats.t.sf(abs(t), len(s) - 1)
+    out["pos_high"] = float((car[hi] > 0).mean())
+    out["pos_low"] = float((car[low & ok] > 0).mean())
+    out["median_diff"] = float(np.median(car[hi]) - np.median(car[low & ok]))
     w = stats.ttest_ind(car[hi], car[low & ok], equal_var=False)
     out["welch_t"], out["welch_p"] = float(w.statistic), float(w.pvalue)
     return out

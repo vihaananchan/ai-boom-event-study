@@ -1,32 +1,32 @@
 sector,n,mean_car,median_car,sd,se,event,window
 Communication Services,8,0.007650,0.002417,0.034287,0.012122,chatgpt,primary
 Consumer Discretionary,22,-0.015468,-0.024495,0.035014,0.007465,chatgpt,primary
-Consumer Staples,14,-0.003995,0.005674,0.038775,0.010363,chatgpt,primary
+Consumer Staples,14,-0.003995,0.005673,0.038775,0.010363,chatgpt,primary
 Energy,8,-0.048305,-0.026863,0.054873,0.019401,chatgpt,primary
-Financials,29,-0.032170,-0.023278,0.034555,0.006417,chatgpt,primary
-Health Care,24,0.010701,0.012814,0.027114,0.005535,chatgpt,primary
-Industrials,32,-0.007314,-0.013159,0.017383,0.003073,chatgpt,primary
+Financials,29,-0.032170,-0.023279,0.034555,0.006417,chatgpt,primary
+Health Care,24,0.010701,0.012815,0.027114,0.005535,chatgpt,primary
+Industrials,32,-0.007313,-0.013159,0.017382,0.003073,chatgpt,primary
 Information Technology,25,0.008766,0.011712,0.028311,0.005662,chatgpt,primary
 Materials,11,0.000949,0.005458,0.021221,0.006398,chatgpt,primary
-Real Estate,12,-0.018391,-0.012796,0.032332,0.009334,chatgpt,primary
+Real Estate,12,-0.018391,-0.012796,0.032333,0.009334,chatgpt,primary
 Utilities,13,-0.001078,-0.002311,0.021190,0.005877,chatgpt,primary
 Communication Services,8,-0.006614,-0.007545,0.039358,0.013915,chatgpt,wide
 Consumer Discretionary,22,-0.011663,-0.013597,0.041123,0.008767,chatgpt,wide
 Consumer Staples,14,-0.000068,0.013765,0.039307,0.010505,chatgpt,wide
-Energy,8,-0.037006,-0.025321,0.050990,0.018028,chatgpt,wide
+Energy,8,-0.037006,-0.025321,0.050989,0.018027,chatgpt,wide
 Financials,29,-0.018473,-0.017285,0.034620,0.006429,chatgpt,wide
 Health Care,24,0.025180,0.023348,0.030401,0.006205,chatgpt,wide
-Industrials,32,0.000471,-0.002880,0.019474,0.003442,chatgpt,wide
+Industrials,32,0.000471,-0.002880,0.019473,0.003442,chatgpt,wide
 Information Technology,25,0.004041,0.008648,0.027008,0.005402,chatgpt,wide
-Materials,11,0.013099,0.020869,0.027777,0.008375,chatgpt,wide
+Materials,11,0.013099,0.020868,0.027777,0.008375,chatgpt,wide
 Real Estate,12,0.002909,0.009224,0.047363,0.013673,chatgpt,wide
 Utilities,13,-0.003424,0.006083,0.063420,0.017589,chatgpt,wide
 Communication Services,8,0.009809,0.001790,0.028391,0.010038,chatgpt,short
 Consumer Discretionary,22,-0.009503,-0.012452,0.018123,0.003864,chatgpt,short
 Consumer Staples,14,-0.008908,0.000602,0.033893,0.009058,chatgpt,short
-Energy,8,-0.020200,-0.015022,0.021219,0.007502,chatgpt,short
-Financials,29,-0.017365,-0.020638,0.021460,0.003985,chatgpt,short
-Health Care,24,0.007463,0.007159,0.021210,0.004329,chatgpt,short
+Energy,8,-0.020200,-0.015021,0.021218,0.007502,chatgpt,short
+Financials,29,-0.017365,-0.020637,0.021460,0.003985,chatgpt,short
+Health Care,24,0.007463,0.007160,0.021210,0.004329,chatgpt,short
 Industrials,32,-0.007221,-0.006995,0.014981,0.002648,chatgpt,short
 Information Technology,25,0.008182,0.009321,0.021118,0.004224,chatgpt,short
 Materials,11,-0.011960,-0.008305,0.016977,0.005119,chatgpt,short
@@ -35,7 +35,7 @@ Utilities,13,-0.001173,0.000727,0.014004,0.003884,chatgpt,short
 Communication Services,8,0.017326,0.006090,0.036124,0.012772,gpt4,primary
 Consumer Discretionary,22,-0.032575,-0.035112,0.036231,0.007724,gpt4,primary
 Consumer Staples,14,-0.005525,0.002949,0.022650,0.006053,gpt4,primary
-Energy,8,-0.060380,-0.050744,0.027896,0.009863,gpt4,primary
+Energy,8,-0.060380,-0.050744,0.027897,0.009863,gpt4,primary
 Financials,29,-0.046489,-0.048081,0.034098,0.006332,gpt4,primary
 Health Care,24,-0.007372,-0.002078,0.022476,0.004588,gpt4,primary
 Industrials,32,-0.036853,-0.036609,0.043591,0.007706,gpt4,primary
@@ -63,7 +63,7 @@ Health Care,24,-0.004287,0.000446,0.013231,0.002701,gpt4,short
 Industrials,32,-0.023603,-0.021095,0.022600,0.003995,gpt4,short
 Information Technology,25,-0.009618,-0.011888,0.021704,0.004341,gpt4,short
 Materials,11,-0.023929,-0.022855,0.020661,0.006230,gpt4,short
-Real Estate,12,-0.010654,-0.006921,0.025896,0.007475,gpt4,short
+Real Estate,12,-0.010654,-0.006921,0.025896,0.007476,gpt4,short
 Utilities,13,0.017926,0.023425,0.013751,0.003814,gpt4,short
 Communication Services,8,-0.010643,-0.015786,0.034156,0.012076,nvidia,primary
 Consumer Discretionary,22,-0.049641,-0.039943,0.085770,0.018286,nvidia,primary
@@ -73,23 +73,23 @@ Financials,29,-0.025791,-0.029857,0.019944,0.003704,nvidia,primary
 Health Care,24,-0.022542,-0.020259,0.024952,0.005093,nvidia,primary
 Industrials,32,-0.022917,-0.023149,0.022991,0.004064,nvidia,primary
 Information Technology,25,0.038045,0.025995,0.053388,0.010678,nvidia,primary
-Materials,11,-0.040002,-0.038465,0.026377,0.007953,nvidia,primary
+Materials,11,-0.040002,-0.038464,0.026377,0.007953,nvidia,primary
 Real Estate,12,-0.002499,-0.003328,0.008303,0.002397,nvidia,primary
 Utilities,13,-0.016125,-0.018584,0.011224,0.003113,nvidia,primary
 Communication Services,8,-0.010925,-0.033119,0.064351,0.022751,nvidia,wide
-Consumer Discretionary,22,-0.044346,-0.023456,0.104518,0.022283,nvidia,wide
+Consumer Discretionary,22,-0.044347,-0.023457,0.104518,0.022283,nvidia,wide
 Consumer Staples,14,-0.038980,-0.016359,0.067231,0.017968,nvidia,wide
 Energy,8,-0.017513,-0.015810,0.017501,0.006188,nvidia,wide
-Financials,29,-0.016585,-0.016126,0.023602,0.004383,nvidia,wide
+Financials,29,-0.016585,-0.016126,0.023601,0.004383,nvidia,wide
 Health Care,24,-0.019479,-0.026104,0.039170,0.007996,nvidia,wide
-Industrials,32,-0.008888,-0.010184,0.025406,0.004491,nvidia,wide
-Information Technology,25,0.021567,0.011490,0.058694,0.011739,nvidia,wide
+Industrials,32,-0.008888,-0.010185,0.025406,0.004491,nvidia,wide
+Information Technology,25,0.021567,0.011491,0.058694,0.011739,nvidia,wide
 Materials,11,-0.027379,-0.029934,0.027253,0.008217,nvidia,wide
 Real Estate,12,-0.016663,-0.011398,0.014906,0.004303,nvidia,wide
 Utilities,13,-0.035884,-0.041083,0.011724,0.003252,nvidia,wide
-Communication Services,8,-0.020484,-0.026101,0.018366,0.006493,nvidia,short
+Communication Services,8,-0.020484,-0.026102,0.018366,0.006493,nvidia,short
 Consumer Discretionary,22,-0.016294,-0.012289,0.035106,0.007485,nvidia,short
-Consumer Staples,14,-0.021810,-0.016650,0.026506,0.007084,nvidia,short
+Consumer Staples,14,-0.021811,-0.016650,0.026506,0.007084,nvidia,short
 Energy,8,-0.039400,-0.036498,0.010948,0.003871,nvidia,short
 Financials,29,-0.015226,-0.018310,0.014251,0.002646,nvidia,short
 Health Care,24,-0.028484,-0.026944,0.020712,0.004228,nvidia,short
@@ -97,36 +97,36 @@ Industrials,32,-0.007899,-0.010703,0.016660,0.002945,nvidia,short
 Information Technology,25,0.037713,0.022176,0.062629,0.012526,nvidia,short
 Materials,11,-0.027330,-0.026733,0.014251,0.004297,nvidia,short
 Real Estate,12,-0.024141,-0.023023,0.009213,0.002659,nvidia,short
-Utilities,13,-0.028987,-0.028549,0.008557,0.002373,nvidia,short
+Utilities,13,-0.028987,-0.028550,0.008557,0.002373,nvidia,short
 Communication Services,8,0.009808,0.009805,0.044658,0.015789,deepseek,primary
 Consumer Discretionary,22,0.018721,0.021938,0.051467,0.010973,deepseek,primary
-Consumer Staples,14,0.029293,0.035570,0.012753,0.003408,deepseek,primary
+Consumer Staples,14,0.029293,0.035571,0.012753,0.003408,deepseek,primary
 Energy,8,-0.031051,-0.027449,0.027518,0.009729,deepseek,primary
 Financials,29,0.018726,0.019619,0.021450,0.003983,deepseek,primary
 Health Care,24,0.016916,0.020889,0.023931,0.004885,deepseek,primary
-Industrials,32,-0.003629,0.006619,0.045102,0.007973,deepseek,primary
+Industrials,32,-0.003629,0.006620,0.045102,0.007973,deepseek,primary
 Information Technology,25,-0.011959,-0.003891,0.045965,0.009193,deepseek,primary
-Materials,11,-0.008020,0.007172,0.042476,0.012807,deepseek,primary
+Materials,11,-0.008020,0.007173,0.042476,0.012807,deepseek,primary
 Real Estate,12,0.011662,0.010625,0.014259,0.004116,deepseek,primary
 Utilities,13,-0.002053,0.013469,0.038170,0.010586,deepseek,primary
 Communication Services,8,0.040759,0.041663,0.043801,0.015486,deepseek,wide
-Consumer Discretionary,22,-0.003877,0.003875,0.067273,0.014343,deepseek,wide
+Consumer Discretionary,22,-0.003877,0.003876,0.067273,0.014343,deepseek,wide
 Consumer Staples,14,0.028814,0.027983,0.030345,0.008110,deepseek,wide
 Energy,8,-0.038781,-0.036872,0.027597,0.009757,deepseek,wide
 Financials,29,0.019124,0.016574,0.023782,0.004416,deepseek,wide
-Health Care,24,0.020588,0.014078,0.037909,0.007738,deepseek,wide
+Health Care,24,0.020588,0.014078,0.037908,0.007738,deepseek,wide
 Industrials,32,-0.015062,-0.002856,0.048429,0.008561,deepseek,wide
 Information Technology,25,-0.012018,-0.011444,0.059837,0.011967,deepseek,wide
 Materials,11,-0.009880,-0.009398,0.063334,0.019096,deepseek,wide
 Real Estate,12,0.024859,0.023568,0.021326,0.006156,deepseek,wide
 Utilities,13,0.006042,0.022492,0.042760,0.011860,deepseek,wide
 Communication Services,8,0.008199,0.006033,0.019287,0.006819,deepseek,short
-Consumer Discretionary,22,0.013685,0.007961,0.022309,0.004756,deepseek,short
+Consumer Discretionary,22,0.013685,0.007961,0.022310,0.004756,deepseek,short
 Consumer Staples,14,0.015965,0.015919,0.012633,0.003376,deepseek,short
 Energy,8,-0.038083,-0.029422,0.036416,0.012875,deepseek,short
 Financials,29,0.012319,0.014811,0.016858,0.003131,deepseek,short
 Health Care,24,0.013279,0.014242,0.019357,0.003951,deepseek,short
-Industrials,32,-0.004575,0.004802,0.036877,0.006519,deepseek,short
+Industrials,32,-0.004575,0.004802,0.036878,0.006519,deepseek,short
 Information Technology,25,-0.024434,-0.022683,0.047563,0.009513,deepseek,short
 Materials,11,0.005528,0.007141,0.009305,0.002806,deepseek,short
 Real Estate,12,0.013046,0.012806,0.010841,0.003129,deepseek,short
@@ -139,8 +139,8 @@ Financials,29,0.019140,0.040111,0.067480,0.012531,cowork,primary
 Health Care,24,0.014815,0.024248,0.050820,0.010374,cowork,primary
 Industrials,32,0.049276,0.061892,0.062967,0.011131,cowork,primary
 Information Technology,25,0.015348,0.015307,0.108457,0.021691,cowork,primary
-Materials,11,0.060374,0.063694,0.041939,0.012645,cowork,primary
-Real Estate,12,0.013230,0.032410,0.059977,0.017314,cowork,primary
+Materials,11,0.060374,0.063695,0.041939,0.012645,cowork,primary
+Real Estate,12,0.013230,0.032410,0.059978,0.017314,cowork,primary
 Utilities,13,0.026668,0.016629,0.022559,0.006257,cowork,primary
 Communication Services,8,-0.000024,-0.005634,0.109184,0.038602,cowork,wide
 Consumer Discretionary,22,0.056927,0.052384,0.087278,0.018608,cowork,wide
@@ -149,9 +149,9 @@ Energy,8,0.037533,0.026660,0.041126,0.014540,cowork,wide
 Financials,29,0.008374,0.034483,0.076180,0.014146,cowork,wide
 Health Care,24,-0.004375,-0.000062,0.069493,0.014185,cowork,wide
 Industrials,32,0.055950,0.073603,0.075250,0.013303,cowork,wide
-Information Technology,25,0.027156,0.027412,0.115043,0.023009,cowork,wide
+Information Technology,25,0.027157,0.027412,0.115043,0.023009,cowork,wide
 Materials,11,0.097916,0.096588,0.054830,0.016532,cowork,wide
-Real Estate,12,0.017267,0.028214,0.056701,0.016368,cowork,wide
+Real Estate,12,0.017267,0.028213,0.056701,0.016368,cowork,wide
 Utilities,13,0.030806,0.026294,0.019490,0.005405,cowork,wide
 Communication Services,8,-0.008576,-0.014587,0.053550,0.018933,cowork,short
 Consumer Discretionary,22,0.037006,0.049897,0.053153,0.011332,cowork,short

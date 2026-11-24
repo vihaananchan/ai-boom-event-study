@@ -12,6 +12,7 @@ SPECS = {
     "A": "car ~ aiie_z",
     "B": "car ~ aiie_z + C(sector)",
     "C": "car ~ aiie_z + C(sector) + ai_supplier",
+    "D": "car ~ aiie_z + C(sector) + ai_supplier",  # same as C without Nvidia
 }
 
 
@@ -33,13 +34,14 @@ def main():
         for name in WINDOWS:
             d = df[df["event"] == e["id"]].dropna(subset=[f"car_{name}"]).rename(columns={f"car_{name}": "car"})
             for spec, formula in SPECS.items():
-                fit = smf.ols(formula, data=d).fit(cov_type="HC3")
+                sub = d[d["yahoo_ticker"] != "NVDA"] if spec == "D" else d
+                fit = smf.ols(formula, data=sub).fit(cov_type="HC3")
                 row = {
                     "event": e["id"], "window": name, "spec": spec, "n": int(fit.nobs),
                     "coef": fit.params["aiie_z"], "se": fit.bse["aiie_z"],
                     "t": fit.tvalues["aiie_z"], "p": fit.pvalues["aiie_z"], "r2": fit.rsquared,
                 }
-                if spec == "C":
+                if spec in ("C", "D"):
                     row.update(supplier_coef=fit.params["ai_supplier"], supplier_p=fit.pvalues["ai_supplier"])
                 rows.append(row)
             g = d.groupby("sector")["car"]
