@@ -1,0 +1,13 @@
+# Dark variant of the Ledger chart style. Load it after ledger.mplstyle.
+text.color: E8ECF2
+figure.facecolor: 111A2B
+axes.facecolor: 111A2B
+axes.edgecolor: 34425E
+axes.labelcolor: A3AEC0
+axes.titlecolor: E8ECF2
+grid.color: 22304A
+axes.prop_cycle: cycler('color', ['4F8FD6', 'C9932F', '26B39B', 'DD7040', '8F84DC', '8AA63A'])
+xtick.color: A3AEC0
+ytick.color: A3AEC0
+legend.labelcolor: E8ECF2
+savefig.facecolor: 111A2B

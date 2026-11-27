@@ -40,3 +40,9 @@ FIGURE_COLOURS = {
     "rust": "#C05621", "violet": "#6B5FB5", "olive": "#6F8A1F",
     "mid": "#E9E7E2", "ink": "#0F1B2D", "ink2": "#4A5568", "ink3": "#7B8494",
 }
+
+FIGURE_COLOURS_DARK = {
+    "blue": "#4F8FD6", "gold": "#C9932F", "teal": "#26B39B",
+    "rust": "#DD7040", "violet": "#8F84DC", "olive": "#8AA63A",
+    "mid": "#2A3448", "ink": "#E8ECF2", "ink2": "#A3AEC0", "ink3": "#75819A",
+}

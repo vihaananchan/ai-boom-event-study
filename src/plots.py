@@ -7,17 +7,28 @@ from matplotlib import font_manager
 from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter
 
-from src.config import DATA, EVENTS, ROOT
+from src.config import DATA, EVENTS, FIGURE_COLOURS_DARK, ROOT
 from src.config import FIGURE_COLOURS as C
 
 EVENT_LABEL = {e["id"]: e["label"] for e in EVENTS}
 EVENT_DATE = {e["id"]: pd.Timestamp(e["day0"]).strftime("%-d %b %Y") for e in EVENTS}
 
 
-def setup():
+LIGHT = dict(C)
+MODE = {"dark": False}
+
+
+def setup(dark=False):
+    """Load the Ledger style. The colour table C is switched in place, so every chart reads the right palette."""
     for f in (ROOT / "paper" / "fonts").glob("Inter-*.ttf"):
         font_manager.fontManager.addfont(str(f))
-    plt.style.use(ROOT / "ledger.mplstyle")
+    styles = [ROOT / "ledger.mplstyle"] + ([ROOT / "ledger-dark.mplstyle"] if dark else [])
+    plt.style.use(styles)
+    C.clear()
+    C.update(FIGURE_COLOURS_DARK if dark else LIGHT)
+    for key in ("blue", "gold", "teal", "rust", "violet", "olive"):
+        C.setdefault(key, LIGHT[key])
+    MODE["dark"] = dark
 
 
 def pct(sign=True, digits=1):
@@ -31,6 +42,10 @@ def pct(sign=True, digits=1):
 
 
 def save(fig, name):
+    """Light figures go to png and pdf. Dark ones are png only, for the web page."""
+    if MODE["dark"]:
+        fig.savefig(ROOT / "figures" / f"{name}_dark.png")
+        return
     for ext in ("png", "pdf"):
         fig.savefig(ROOT / "figures" / f"{name}.{ext}")
 
@@ -188,3 +203,32 @@ def llm_chart():
     ax.legend(loc="lower right")
     fig.tight_layout()
     return fig
+
+
+def group_members():
+    """Tickers in the high and low exposure groups, for the path chart."""
+    from src.portfolio import exposure_groups
+
+    exp = pd.read_csv(DATA / "exposure.csv").set_index("yahoo_ticker")
+    car = pd.read_csv(DATA / "car_firms.csv")
+    tick = exp.loc[car[car["event"] == EVENTS[0]["id"]]["yahoo_ticker"]]
+    high, low = exposure_groups(tick["aiie"].to_numpy())
+    return {"High exposure": pd.Index(tick.index[high]), "Low exposure": pd.Index(tick.index[low])}
+
+
+def make_all(dark=False):
+    """Draw and save every figure in one colour mode."""
+    setup(dark)
+    figures = {
+        "hml_primary": hml_chart,
+        "placebo": placebo_chart,
+        "paths": lambda: path_chart(group_members()),
+        "sector_car": sector_chart,
+        "coefficients": coefficient_chart,
+        "llm_vs_aiie": llm_chart,
+    }
+    for name, draw in figures.items():
+        fig = draw()
+        save(fig, name)
+        plt.close(fig)
+    setup(False)
