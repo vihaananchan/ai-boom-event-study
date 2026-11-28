@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[a4paper,margin=2.2cm,top=2.0cm,bottom=2.0cm]{geometry}
+\usepackage[a4paper,margin=2.1cm,top=1.9cm,bottom=1.9cm]{geometry}
 \usepackage{fontspec}
 \setmainfont{SourceSerif4}[Path=./fonts/,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-It,BoldFont=*-Semibold,BoldItalicFont=*-SemiboldIt,Scale=0.94]
 \setsansfont{Inter}[Path=./fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-SemiBold,Scale=0.9]
@@ -34,31 +34,26 @@
 {\sffamily\bfseries\LARGE How did the stock market price the AI boom?\par}
 \vspace{0.3em}
 {\sffamily\large An event study of six AI moments, 2022 to 2026\par}
-\vspace{0.7em}
+\vspace{0.6em}
 {Vihaan Anchan\par}
 {\small Draft, November 2026\par}
 \end{center}
 
 \begin{abstract}
-\noindent Between November 2022 and September 2026 there were several moments when it became clear that AI was changing business. I ask whether large US firms with high AI exposure earned different abnormal returns from firms with low exposure around six such moments. I use a market model event study on \nUsed{} firms from the S\&P 500, and an exposure score built for each industry by \citet{felten2021}. There is one clear result. In the four trading days from the Claude Cowork plugin sell-off on 3 February 2026, high-exposure firms did \hmlAbsCoworkP{} percentage points worse than low-exposure firms. That gap lies far outside the spread seen on \nPlacebo{} random dates. The other five events give gaps that random dates could produce. Nvidia's results come closest, at \hmlDiffNvidiaP{} points, but the result does not hold across tests. A second exposure measure, made by asking a language model to rate each firm's business description, gives the same picture. Exposure is not the same as benefit, so the Cowork gap means that investors treated information-heavy firms as more at risk. It does not show that AI hurt them.
+\noindent This paper asks whether large US firms with high AI exposure earned different abnormal returns from firms with low exposure around six dated AI events between November 2022 and September 2026. A market model event study is run on \nUsed{} S\&P 500 firms, using an industry exposure score from \citet{felten2021}. One result is clear. In the four trading days from the Claude Cowork plugin sell-off on 3 February 2026, high-exposure firms earned \hmlAbsCoworkP{} percentage points less than low-exposure firms, a gap far outside the spread found on \nPlacebo{} random dates. The other five events give gaps that random dates could produce. A second exposure measure, a language model rating of each firm's business description, gives the same picture. Exposure is not the same as benefit, so the Cowork gap suggests that investors saw information-heavy firms as more at risk, not that AI harmed them.
 \end{abstract}
 
 \section{Introduction}
 
-OpenAI released ChatGPT on 30 November 2022 \citep{openai2022}. Since then investors have had to guess which firms will gain from AI and which will lose. Stock prices are one place where those guesses show up. If the market thinks a technology helps some firms and hurts others, the prices of those firms should move apart on the days the news arrives.
+OpenAI released ChatGPT on 30 November 2022 \citep{openai2022}, and since then investors have had to guess which firms will gain from AI and which will lose. Share prices are one place where those guesses become visible. If the market thinks a technology helps some firms and hurts others, the prices of those firms should move apart on the days the news arrives. This paper asks whether firms with high AI exposure earned abnormal returns compared with firms with low exposure around major AI events, and which sectors gained or lost the most.
 
-This paper asks a simple question. Around major AI events, did firms with high AI exposure earn abnormal returns compared with firms with low exposure, and which sectors gained or lost the most?
+The method is an event study \citep{fama1969,mackinlay1997}. A firm's normal return is what it usually earns given how the whole market moves, and the abnormal return on a day is the actual return minus that normal return. Abnormal returns added over a few days give the cumulative abnormal return (CAR). The study covers six events and \nUsed{} firms. The events, firms, windows, measures and tests were written in a note before any return was examined (\texttt{docs/pre-analysis.md} in the repository).
 
-I answer it with an event study, the standard tool for this kind of question \citep{fama1969,mackinlay1997}. A firm's normal return is what it usually earns given how the whole market moves. The abnormal return on a day is the actual return minus that normal return. Adding up abnormal returns over a few days gives the cumulative abnormal return, or CAR. If an event is good news for a type of firm, that type should have a positive CAR.
+Only one event shows a clear difference between high and low exposure. After the Claude Cowork plugins, high-exposure firms did worse. The ChatGPT release itself shows nothing that can be told apart from chance. \citet{eisfeldt2026} report that a portfolio built on the exposure of each firm's workforce to generative AI ``earned 5\% in the two weeks following the release of ChatGPT''. Only their abstract could be read for this paper, so the two studies cannot be compared in detail. Section~\ref{sec:limits} lists the differences that are visible, and the result here is neither a replication nor a rejection of theirs.
 
-I study six events and \nUsed{} firms. The exposure measure comes from the industry score of \citet{felten2021}, which I map to each firm through its SEC industry code. I fixed the events, firms, windows, measures and tests in a note before looking at any returns. The note is in the repository at \texttt{docs/pre-analysis.md}.
+\section{Events and data}
 
-The main finding is narrow. Only one of the six events shows a clear difference between high and low exposure, and that is the Claude Cowork sell-off in February 2026, where high-exposure firms did worse. The ChatGPT release itself shows nothing I can tell apart from chance. This is a contrast with \citet{eisfeldt2026}, who report that a portfolio built on how exposed each firm's workforce is to generative AI ``earned 5\% in the two weeks following the release of ChatGPT''. I only read their abstract, so I do not know how the two studies differ in detail. Section~\ref{sec:limits} lists the differences I can see. My result is not a replication or a rejection of theirs.
-
-\section{Events}
-\label{sec:events}
-
-Day 0 is the first trading day on which the market could react. Table~\ref{tab:events} lists the six events. I checked each date against an official page where one exists. I could not verify the time of day for events 1, 2 and 6, so the window of four trading days starting on day 0 is meant to catch the reaction either way.
+\textbf{Events.} Day 0 is the first trading day on which the market could react (Table~\ref{tab:events}). Each date was checked against an official page where one exists. The time of day could not be verified for events 1, 2 and 6, so a window of four trading days from day 0 is used to catch the reaction either way. Events 4 and 5 are dated by the market reaction and not by the release, which is a weakness, because those dates were partly chosen since the market had already moved. Each event also shares its days with other news. The chair of the Federal Reserve gave a market-moving speech on 30 November 2022 \citep{powell2022}. The GPT-4 week followed the failure of Silicon Valley Bank, and action to protect its depositors was announced on 12 March 2023 \citep{fed2023}. Event 3 is an earnings release and not a model launch. On 27 January 2025 Nvidia's share price fell by close to 17\%, the largest one-day loss in market value for a US company at that time \citep{cnbc2025}. The software sell-off around event 5 had begun in January 2026, and few reports of the market reaction to event 6 could be found.
 
 \begin{table}[t]
 \centering\small
@@ -70,7 +65,7 @@ Day 0 is the first trading day on which the market could react. Table~\ref{tab:e
 \midrule
 1 & ChatGPT released & 30 Nov 2022 & OpenAI post of that date \citep{openai2022} \\
 2 & GPT-4 released & 14 Mar 2023 & OpenAI page of that date \citep{openai2023} \\
-3 & Nvidia results and guidance & 25 May 2023 & Results came after the close on 24 May \citep{nvidia2023} \\
+3 & Nvidia results & 25 May 2023 & Results came after the close on 24 May \citep{nvidia2023} \\
 4 & DeepSeek-R1 sell-off & 27 Jan 2025 & Model released on 20 Jan \citep{deepseek2025}, market reacted on the Monday \citep{cnbc2025} \\
 5 & Claude Cowork plugins & 3 Feb 2026 & Plugins released on 30 Jan \citep{anthropic2026}, sell-off reported on 3 Feb \citep{marketplace2026} \\
 6 & GPT-6 Astra released & 3 Sep 2026 & Launch reported on 3 Sep \citep{axios2026,openai2026} \\
@@ -78,155 +73,77 @@ Day 0 is the first trading day on which the market could react. Table~\ref{tab:e
 \end{tabular}
 \end{table}
 
-Events 4 and 5 are dated by the market reaction, not the release. That is a weakness. I chose those dates partly because the market moved on them, so those two events are more likely to show an effect than a date picked in advance. Each event also has other news on the same days. On 30 November 2022 the chair of the Federal Reserve gave a speech that moved the whole market \citep{powell2022}. The GPT-4 week came just after the failure of Silicon Valley Bank, and the US authorities announced action to protect its depositors on 12 March 2023 \citep{fed2023}. Event 3 is a company earnings release, not a model launch. On 27 January 2025 Nvidia's share price fell by close to 17\%, the largest one-day loss in market value for any US company at that time \citep{cnbc2025}. The software sell-off in event 5 had started in January 2026. For event 6 I found few reports of how markets reacted.
+\textbf{Firms and prices.} The universe is the \nMembers{} S\&P 500 members on 1 November 2022 \citep{sp500list}. Of these, \nPool{} could be matched to an SEC filer number. The other \nExcluded{} were bought, merged or delisted, or their ticker now belongs to another company. A random sample of \nDrawn{} firms was drawn with a fixed seed, with each GICS sector represented in proportion to its size, and Yahoo Finance had no usable prices for \nLost{} of them. The sample is therefore biased towards survivors, and the draw happened to leave out Microsoft, Meta, Apple, AMD and Broadcom while keeping Nvidia, Alphabet, Amazon and Oracle. Daily adjusted prices come from Yahoo Finance through \texttt{yfinance}, with the S\&P 500 index as the market, and run to 6 November 2026. Yahoo's terms allow personal use only, so the repository holds abnormal returns and tables but not raw prices.
 
-\section{Data}
+\textbf{Exposure.} The main measure is the language modelling version of the industry exposure score (AIIE) built by \citet{felten2021}. It rates how much of an industry's work, given the occupations it employs, could be done by language models, and it is standardised to mean zero and standard deviation one. Each firm's SEC industry code (SIC) was mapped to NAICS with the Census concordance \citep{census}. For \nHandNaics{} firms the SIC code maps to many unrelated NAICS industries, so the industry was chosen by hand from the firm's main business and logged in the repository. Financials and insurers score highest, and mining, trucking and building services score lowest.
 
-\textbf{Firms.} The universe is the \nMembers{} firms in the S\&P 500 on 1 November 2022, taken from a public list of historical members \citep{sp500list}. I kept the \nPool{} firms that I could match to an SEC filer number. The other \nExcluded{} were bought, merged or delisted, or their ticker now belongs to a different company. Sectors are the GICS sectors in the same list. For firms that had left the index by 2026 I assigned the sector by hand. I drew a random sample of \nDrawn{} firms, with the number from each sector in proportion to the sector's size and a fixed seed. Yahoo Finance gave no usable prices for \nLost{} of them, which leaves \nUsed{}. Because every firm in the universe still existed in late 2026, the sample is biased towards survivors. The random draw also left out several famous AI names, including Microsoft, Meta, Apple, AMD and Broadcom. It did include Nvidia, Alphabet, Amazon and Oracle.
-
-\textbf{Prices.} Daily adjusted closing prices come from Yahoo Finance through the \texttt{yfinance} package \citep{yfinance}. The market is the S\&P 500 index. Prices run to 6 November 2026. Yahoo's terms allow personal use only, so the repository holds the abnormal returns and tables but not the raw prices.
-
-\textbf{Exposure, main measure.} \citet{felten2021} score how exposed each occupation is to different AI applications, and then score each industry by the occupations it employs. I use the language modelling version of their industry score, called AIIE \citep{felten2023}. A higher AIIE means that an industry's workers do more tasks that language models can do. The score is at NAICS four-digit level, standardised to mean zero and standard deviation one. Each firm has an SEC industry code (SIC). I mapped SIC to NAICS with the Census concordance \citep{census}. For \nHandNaics{} firms the SIC code maps to many unrelated NAICS industries, so I chose the NAICS industry by hand from the firm's main business and logged each choice in \texttt{data/exposure\_overrides.csv}. Financials and insurers score highest, and mining, trucking and building services score lowest. Other exposure measures exist, such as the task-level scores of \citet{eloundou2024}, but I use only this one and the rating below.
-
-\textbf{Exposure, second measure.} I took the business description from each firm's last 10-K filed before 30 November 2022, removed the company name, and asked Claude Sonnet 5.5 \citep{anthropic55} to rate it from 1 to 5. A 1 means mostly physical work and a 5 means mostly information work such as software, consulting or advice. The model saw nothing else. I ran each firm three times and took the median. I could extract usable text for \nLlmRated{} firms. The ratings correlate with AIIE at a Spearman coefficient of \rhoLlm{}, and all three runs gave the same number for \llmAgree\% of firms. For this measure high means a rating of 4 or 5 (\nLlmHigh{} firms) and low means 1 or 2 (\nLlmLow{} firms).
-
-\textbf{AI supplier flag.} A firm can be exposed because AI threatens its business, or because it sells the chips and cloud services that AI runs on. I flagged \nSuppliers{} firms as AI suppliers by hand, before calculating any return. They are Nvidia, Micron, Intel, Hewlett Packard Enterprise, Oracle, Alphabet and Amazon. The rule was that the firm sells chips, servers, cloud computing or models used to build and run AI.
+The second measure asks Claude Sonnet 5.5 to rate the business description in each firm's last 10-K filed before 30 November 2022, with the company name removed, from 1 (mostly physical work) to 5 (mostly information work such as software, consulting or advice). Each firm was rated three times and the median was used. Usable text was found for \nLlmRated{} firms. The ratings correlate with AIIE at \rhoLlm{} (Spearman), and all three runs agreed for \llmAgree\% of firms. High means a rating of 4 or 5 (\nLlmHigh{} firms) and low means 1 or 2 (\nLlmLow{} firms). Finally, \nSuppliers{} firms (Nvidia, Micron, Intel, Hewlett Packard Enterprise, Oracle, Alphabet and Amazon) were flagged by hand as AI suppliers, before any return was calculated, because they sell the chips, servers, cloud computing or models that AI runs on.
 
 \section{Method}
 
-\textbf{Market model.} For each firm and event I regress the firm's daily return on the S\&P 500 return over trading days $-130$ to $-11$ relative to day 0. That is 120 days. The window ends ten days before the event so that news about the event does not leak into the estimate of normal behaviour. Where an earlier event window (days $-1$ to $+5$) falls inside the estimation window, I drop those days, so for example the ChatGPT week does not distort the estimate for GPT-4. The abnormal return on day $t$ is the actual return minus the market model's prediction, and the CAR is the sum of abnormal returns over a window. The main window is day 0 to $+3$. I also use $-1$ to $+5$ and 0 to $+1$.
+For each firm and event, the firm's daily return is regressed on the S\&P 500 return over trading days $-130$ to $-11$ relative to day 0. The window ends ten days before the event so that news about the event does not leak into the estimate of normal behaviour, and days inside an earlier event's window ($-1$ to $+5$) are dropped. The abnormal return is the actual return minus the market model prediction, and the CAR is summed over day 0 to $+3$. The windows $-1$ to $+5$ and 0 to $+1$ are used as checks.
 
-\textbf{Exposure groups.} High exposure is the top third of firms by AIIE and low exposure is the bottom third, \nHigh{} firms each. My main statistic is the mean CAR of the high group minus the mean CAR of the low group.
-
-\textbf{Test 1, the portfolio test.} A plain $t$-test across firms treats each firm as independent. That is wrong around an event, because firms react together to the same news, and it makes standard errors too small \citep{kolari2010}. Instead I treat the high minus low gap as one portfolio. For every day in the estimation window I compute the average abnormal return of the high group minus that of the low group. The standard deviation of that series, multiplied by the square root of the number of days in the window, is the standard error. The statistic is the CAR gap divided by this standard error. I also report the Welch $t$-test across firms, but I do not rely on it.
-
-\textbf{Test 2, placebo dates.} I drew \nPlacebo{} random trading days that are at least ten days from every real event window, and ran the same analysis on each. The placebo $p$ value is the share of these dates with a gap at least as large in size as the real one. It is built from the spread of the data on days when nothing in particular happened, so it does not depend on the assumptions behind the $t$ statistic. I report it as $<$0.002 when none of the 500 dates matches.
-
-\textbf{Test 3, regression.} For each event I regress firm CAR on standardised AIIE, with heteroskedasticity-robust (HC3) standard errors \citep{mackinnon1985}. I run it with no controls, with sector dummies, and with sector dummies plus the AI supplier flag.
-
-\textbf{Reading six tests.} With six events, one test could look significant by luck. A Bonferroni cut-off for six tests at 5\% is a $p$ value of 0.008. I report which results pass it. Event studies also tend to understate variance on event days, because markets are more volatile when there is news \citep{boehmer1991}. This is another reason to look at the placebo $p$ values next to the portfolio ones.
+High exposure is the top third of firms by AIIE and low exposure is the bottom third, \nHigh{} firms each. The main statistic is the mean CAR of the high group minus that of the low group. A plain $t$-test across firms treats firms as independent, which is wrong around an event because firms react to the same news \citep{kolari2010}. The portfolio test is used instead. For every day of the estimation window the average abnormal return of the high group minus that of the low group is computed. The standard deviation of that series, multiplied by the square root of the window length, is the standard error. A placebo test then repeats the whole exercise on \nPlacebo{} random trading days at least ten days from every real event window, and the placebo $p$ value is the share of those dates with a gap at least as large in size. It is reported as $<$0.002 when none of the 500 dates matches. The placebo needs no assumption about the variance on event days, which usually rises with news \citep{boehmer1991}. Finally, CAR is regressed on standardised AIIE for each event, with HC3 standard errors \citep{mackinnon1985}, with no controls, with sector dummies, and with sector dummies plus the supplier flag. With six events a Bonferroni cut-off is a $p$ value of 0.008, and results are read against it.
 
 \section{Results}
 
-\subsection{High minus low exposure}
-
-Table~\ref{tab:main} and Figure~\ref{fig:hml} give the main result. Both groups have mean CARs that are often negative. That is because my sample gives each firm the same weight, while the S\&P 500 is dominated by a few very large companies. Only the gap between the groups is informative.
+Table~\ref{tab:main} and Figure~\ref{fig:hml} give the main result. Mean CARs in both groups are often negative because the sample weights every firm equally while the S\&P 500 is dominated by a few very large companies, so only the gap between the groups is informative.
 
 \begin{table}[t]
 \centering\small
-\caption{Mean CAR from day 0 to $+3$ for high and low AI exposure firms, in percentage points, and the gap between them. $p$ is the portfolio test. Placebo $p$ comes from \nPlacebo{} random dates. Welch $p$ is the plain cross-firm test.}
+\caption{Mean CAR from day 0 to $+3$ for high and low exposure firms, in percentage points, and the gap between them. $p$ is the portfolio test, Placebo $p$ comes from \nPlacebo{} random dates, and Welch $p$ is the plain test across firms.}
 \label{tab:main}
 \input{tables/main.tex}
 \end{table}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.78\textwidth]{../figures/hml_primary.pdf}
-\caption{High minus low exposure CAR from day 0 to $+3$ by event. Whiskers show 95\% intervals from the portfolio standard error. The grey band holds 95\% of the gaps found on \nPlacebo{} random dates.}
+\includegraphics[width=0.7\textwidth]{../figures/hml_primary.pdf}
+\caption{High minus low exposure CAR from day 0 to $+3$. Whiskers are 95\% intervals from the portfolio standard error. The grey band holds 95\% of the gaps on \nPlacebo{} random dates.}
 \label{fig:hml}
 \end{figure}
 
-For the Claude Cowork plugins the high-exposure group earned \hmlHighCoworkP{} points and the low-exposure group \hmlLowCoworkP{} points, a gap of \hmlAbsCoworkP{} points against high exposure ($t$ = \hmlTCoworkP{}). No placebo date comes close. The gap is just as clear with the wider window and the shorter one (Table~\ref{tab:windows}). It is not caused by a few firms. Of the low-exposure firms, \hmlPosLowCoworkP\% had a positive CAR, against \hmlPosHighCoworkP\% of the high-exposure firms. The median gap is smaller, at \hmlMedCoworkP{} points, so the mean overstates a typical firm, though the direction is the same.
-
-The Nvidia results event gives a gap of \hmlDiffNvidiaP{} points in favour of high exposure. The portfolio $p$ value of \hmlPNvidiaP{} passes the Bonferroni cut-off, but the placebo $p$ value of \hmlPlNvidiaP{} does not pass 5\%. With the wider window the gap shrinks to \hmlDiffNvidiaW{} points and the $p$ value rises to \hmlPNvidiaW{}. I call this suggestive and no more. The ChatGPT, GPT-4, DeepSeek and GPT-6 Astra gaps are all about one point or less in size, with $p$ values above 0.2 and placebo $p$ values above 0.25.
-
-Figure~\ref{fig:paths} shows how the groups moved day by day. For Cowork the low-exposure group climbs sharply on day 0 and day $+1$ and keeps climbing, while the high-exposure group stays flat. In the other events the two lines move together with no gap that lasts.
+For the Claude Cowork plugins the high-exposure group earned \hmlHighCoworkP{} points and the low-exposure group \hmlLowCoworkP{} points, a gap of \hmlAbsCoworkP{} points against high exposure ($t$ = \hmlTCoworkP). No placebo date comes close, and the gap is as clear in the windows $-1$ to $+5$ (\hmlDiffCoworkW{} points) and 0 to $+1$ (\hmlDiffCoworkS{} points). It is not driven by a few firms, since \hmlPosLowCoworkP\% of low-exposure firms had a positive CAR against \hmlPosHighCoworkP\% of high-exposure firms. The median gap is smaller, at \hmlMedCoworkP{} points, so the mean overstates a typical firm, though the direction is the same. The Nvidia results event gives \hmlDiffNvidiaP{} points in favour of high exposure. Its portfolio $p$ value passes the Bonferroni cut-off but its placebo $p$ value of \hmlPlNvidiaP{} does not pass 5\%, the gap shrinks to \hmlDiffNvidiaW{} points in the wider window ($p$ = \hmlPNvidiaW), and it doubles to \chkDiffNvidiaPNoFin{} points when financials are dropped. It is best read as suggestive. Figure~\ref{fig:paths} shows the day by day paths, where only Cowork shows a lasting split. The other four gaps are about one point or less in size, with $p$ values above 0.2 and placebo $p$ values above 0.25. Dropping Nvidia changes nothing for the groups because its AIIE score puts it in the middle third.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.82\textwidth]{../figures/paths.pdf}
+\includegraphics[width=0.72\textwidth]{../figures/paths.pdf}
 \caption{Average cumulative abnormal return of the high and low exposure groups from day $-1$ to $+5$.}
 \label{fig:paths}
 \end{figure}
 
-\subsection{Sectors}
-
-Figure~\ref{fig:sectors} shows the mean CAR for each sector. At the Cowork event the largest gains were in \secBestCowork{} (\secBestValCowork{} points) and the only sector that fell was \secWorstCowork{} (\secWorstValCowork{} points). That fits the high minus low result. Sectors that mostly make physical things did well and several sectors that sell information did not, and the five weakest single firms were \coworkWorstFive{}. Not every information sector fell, though. Financials and information technology both rose.
-
-At the first four events the energy sector is the largest loser, at \secWorstValChatgpt{} points on ChatGPT day and \secWorstValGptfour{} points in the GPT-4 week. Energy is a low-exposure sector, and these losses probably reflect oil and other news, not AI. They pull the low-exposure group down on those days, which will tend to make the gap look better for high exposure than it would otherwise.
-
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.93\textwidth]{../figures/sector_car.pdf}
-\caption{Mean CAR from day 0 to $+3$ by sector and event, with 95\% intervals across firms. Sectors are ordered from highest to lowest mean AIIE.}
+\includegraphics[width=0.78\textwidth]{../figures/sector_car.pdf}
+\caption{Mean CAR from day 0 to $+3$ by sector and event, with 95\% intervals across firms. Sectors run from highest to lowest mean AIIE.}
 \label{fig:sectors}
 \end{figure}
 
-\subsection{Regressions}
+Figure~\ref{fig:sectors} shows sector means. At the Cowork event the largest gain was in \secBestCowork{} (\secBestValCowork{} points) and the only sector to fall was \secWorstCowork{} (\secWorstValCowork{} points). Sectors that mostly make physical things did well, while several that sell information did not, and the five weakest firms were \coworkWorstFive. Not every information sector fell, however, since financials and information technology both rose. At the first four events energy is the weakest sector, at \secWorstValChatgpt{} points on ChatGPT day and \secWorstValGptfour{} points in the GPT-4 week. Energy has low exposure and its losses probably reflect oil and other news, so they pull the low group down and tend to flatter the high minus low gap on those days.
 
-Table~\ref{tab:reg} reports the slope of CAR on standardised AIIE. A coefficient of $-3.5$ means that a firm with exposure one standard deviation higher had a CAR 3.5 points lower. For Cowork the slope is negative and clear in all three versions, and it grows when sector dummies are added, from \regCoworkPA{} to \regCoworkPB{}. So within a sector, firms with higher exposure also did worse. For Nvidia and DeepSeek the slope with no controls is positive and borderline (\regNvidiaPA{} points, $p$ = \regPNvidiaPA{}, and \regDeepseekPA{} points, $p$ = \regPDeepseekPA{}). Both vanish once sector dummies are added. The apparent Nvidia effect is therefore a difference between sectors, not between firms in the same sector.
+The regressions agree with the group comparison. For Cowork the slope on standardised AIIE is \regCoworkPA{} points with no controls and \regCoworkPB{} with sector dummies, so within a sector the more exposed firms also did worse. For Nvidia and DeepSeek the slope with no controls is positive and borderline (\regNvidiaPA{} and \regDeepseekPA{} points), but both vanish once sector dummies are added, which makes the Nvidia effect a difference between sectors and not between firms in the same sector. The supplier flag was meant as a control but behaves in an interesting way. After the other controls, AI suppliers did \supAbsGptfourPC{} points better than other firms at the GPT-4 release ($p$ = \supPGptfourPC), \supAbsDeepseekPC{} points worse at the DeepSeek sell-off ($p$ = \supPDeepseekPC) and \supAbsAstraPC{} points better around GPT-6 Astra ($p$ = \supPAstraPC), which fits the idea that a stronger model is good news for firms selling the hardware and a cheaper one is bad news. There are only \nSuppliers{} such firms and this test was not planned, so it is a lead and not a finding. The results hold without Nvidia.
 
-\begin{table}[t]
-\centering\small
-\caption{Change in CAR from day 0 to $+3$ (percentage points) for one standard deviation more AIIE. Heteroskedasticity-robust standard errors are in brackets. * $p<0.05$, ** $p<0.01$.}
-\label{tab:reg}
-\input{tables/regression.tex}
-\end{table}
+\section{Checks and departures from the plan}
 
-The supplier flag was meant as a control, but it picks up something interesting. After the sector and AIIE controls, AI suppliers did \supAbsGptfourPC{} points better than other firms at the GPT-4 release ($p$ = \supPGptfourPC{}), \supAbsDeepseekPC{} points worse at the DeepSeek sell-off ($p$ = \supPDeepseekPC{}), and \supAbsAstraPC{} points better around GPT-6 Astra ($p$ = \supPAstraPC{}). That fits the idea that a bigger or better model is good news for firms that sell the hardware and cloud, and a cheaper model is bad news. There are only \nSuppliers{} such firms, though, and I did not plan to test this, so I treat it as a lead and not a finding. The results hold with Nvidia removed.
+The Cowork result survives every cut. It holds in all three windows, without financials (\chkDiffCoworkPNoFin{} points), without AI suppliers (\chkDiffCoworkPNoSup{} points) and with the language model measure, where the gap is \llmDiffCoworkP{} points and the rating slope is negative and significant with and without sector dummies. With that measure only the wider Nvidia window comes close to significance (\llmDiffNvidiaW{} points, $p$ = \llmPNvidiaW), and the DeepSeek wider-window gap with AIIE (\hmlDiffDeepseekW{} points, placebo $p$ = \hmlPlDeepseekW) is borderline. The 30 firms on which the two exposure measures disagree most were read, and most are cases where an industry score and a firm differ, such as a staffing firm that works on information, or hotels, oil services and REITs that the model rated as more physical than the industry score does. No rating was changed afterwards. The full tables for the windows, samples and second measure are in the notebook.
 
-\section{Checks}
-
-\textbf{Other windows.} Table~\ref{tab:windows} repeats the gap for the other two windows. The Cowork result is stable across all three. For DeepSeek the wider window gives \hmlDiffDeepseekW{} points (portfolio $p$ = \hmlPDeepseekW{}, placebo $p$ = \hmlPlDeepseekW{}), which is borderline. The other gaps stay small.
-
-\begin{table}[t]
-\centering\footnotesize
-\caption{High minus low gap in percentage points for three event windows. $p$ is the portfolio test and Placebo is the placebo $p$ value.}
-\label{tab:windows}
-\input{tables/windows.tex}
-\end{table}
-
-\textbf{Other samples.} Table~\ref{tab:checks} drops financials, Nvidia, or the AI suppliers and cuts the exposure groups again. Removing Nvidia changes nothing, because its AIIE score puts it in the middle third, so it is in neither group. Removing financials, which are the largest group of high-exposure firms, doubles the Nvidia gap to \chkDiffNvidiaPNoFin{} points ($p$ = \chkPNvidiaPNoFin{}) and leaves the Cowork gap at \chkDiffCoworkPNoFin{} points. The Nvidia result is thus fragile in both directions. The Cowork result survives every cut.
-
-\begin{table}[t]
-\centering\small
-\caption{High minus low gap from day 0 to $+3$ in percentage points, with the portfolio $p$ value in brackets, for reduced samples.}
-\label{tab:checks}
-\input{tables/checks.tex}
-\end{table}
-
-\textbf{The second measure.} Table~\ref{tab:llm} repeats the main tests with the language model rating. The picture is the same. Cowork is the only event with a clear gap (\llmDiffCoworkP{} points, $p<0.001$), and the rating slope is negative and significant for Cowork with and without sector dummies. The wider window for Nvidia gives \llmDiffNvidiaW{} points ($p$ = \llmPNvidiaW{}). I read the 30 firms where the two measures disagree most. Most are cases where an industry score and a firm differ, for example Robert Half, which is a staffing firm that works on information, and hotels, oil services and REITs, where the model rated the firm more physical than the industry score does. I did not change any rating after reading them.
-
-\begin{table}[t]
-\centering\footnotesize
-\caption{Main tests with the language model rating. Gaps are in percentage points for day 0 to $+3$, with $p$ values in brackets. The two right-hand columns are the slope of CAR on the standardised rating.}
-\label{tab:llm}
-\input{tables/llm.tex}
-\end{table}
-
-\textbf{Departures from the plan.} I made six departures from the pre-analysis note. The first four were made before I looked at any return. First, a SIC code often maps to many NAICS codes with very different scores. Taking their mean would be meaningless, so I chose the NAICS industry by hand where the scores were far apart. Second, \nLost{} sampled firms had no Yahoo prices, so the sample is \nUsed{} and not 200. Third, \nLlmRated{} of the firms had a business description I could extract, so the second measure covers fewer firms. Fourth, a first run of the language model with free-text answers failed to parse on 56 of 576 calls, so I discarded it and ran all calls again with a structured answer. The last two came after I had seen the main results. Fifth, I added a regression without Nvidia as an extra check. Sixth, I report the median gap as a diagnostic.
+Several departures from the pre-analysis note were made. Where a SIC code maps to many NAICS codes with very different scores, a mean would be meaningless, so the industry was chosen by hand. Sampled firms without Yahoo prices were dropped, leaving \nUsed{} and not 200, and six more had no usable 10-K text, so the second measure covers \nLlmRated{}. A first run of the language model with free-text answers failed to parse on 56 of 576 calls and was discarded in favour of a rerun with structured answers. These changes were made before any return was examined. The regression without Nvidia and the median gap were added after the main results had been seen.
 
 \section{Limitations}
 \label{sec:limits}
 
-\textbf{Few events, mixed dates.} Six events is a small number, and only one gives a clear result. Two of the dates, DeepSeek and Cowork, were chosen as the days the market noticed, and that favours finding an effect. The other four were set by the release or announcement. For Astra I could not find good reports of the reaction.
+Six events is a small number and only one gives a clear result. Two dates, DeepSeek and Cowork, were chosen as the days the market noticed, which favours finding an effect, and an event study cannot separate AI news from other news on the same days. The Cowork result is the most credible, but the same days saw a wider software sell-off and the gains in this data are concentrated in physical industries such as materials, energy and consumer staples. High exposure overlaps with those groups, so how much of the gap comes from AI and how much from a general shift between sectors cannot be said.
 
-\textbf{Other news.} An event study cannot separate the AI news from other news on the same days. Section~\ref{sec:events} lists the ones I know. The Cowork result is the one I trust most, but the same days saw a wider software sell-off, and in my data the gains are concentrated in physical industries such as materials, energy and consumer staples. High exposure in my measure overlaps with those groups, so I cannot say how much of the gap comes from AI and how much from a general shift between sectors.
-
-\textbf{What exposure means.} AIIE says how much of an industry's work a language model could do. It does not say whether the model will replace that work or help it. A positive and a negative gap can both be called exposure. I wrote down in advance that I would not assume a sign for events 4 to 6. The score is also set by industry, so all banks get the same value, and it relies on a mapping from SIC to NAICS where I made \nHandNaics{} choices by hand. Another reader would make some different choices.
-
-\textbf{The language model measure.} A model trained up to 2026 may recognise a firm from its products even with the name removed, and so may carry knowledge of how the firm later did. In an early test the model named a firm from its product list, even though the name was removed. A measure like this could therefore leak hindsight. I did not check the ratings against human raters. The rating also measures how much work is information work, which is close to AIIE but not the same.
-
-\textbf{Sample.} The firms are survivors, large and mostly American. The equal weights mean the sample does not match the S\&P 500 index, so average CARs are not centred on zero. The index excludes dividends. I compare only the two groups, which reduces these problems but does not remove them.
-
-\textbf{Statistics.} The portfolio test assumes the variance on event days matches the variance in the estimation window. The placebo test checks this, and the two agree for Cowork. Daily data cannot tell me what happened within a day. I ran six main tests and many extra ones, so some small $p$ values will be luck.
-
-\textbf{Comparison with earlier work.} \citet{eisfeldt2026} use a measure of each firm's workforce built from job data, a different set of firms and a window of two weeks. All of these could explain why I find no ChatGPT effect. I only read their abstract, so I have not checked this against their paper.
-
-\textbf{What an event study can and cannot show.} A price change in a few days is the market's guess about future profits and risk. It is not proof that AI will help or hurt those firms. Prices may also overreact and later reverse. The study tells us about what investors believed on those days and nothing about whether they were right.
+AIIE says how much of an industry's work a language model could do, not whether the model will replace or help that work, so a positive and a negative gap can both be called exposure. The score is also set by industry, so all banks share a value, and it depends on a mapping from SIC to NAICS in which \nHandNaics{} choices were made by hand and others might choose differently. The language model measure has a further risk, since a model trained up to 2026 may recognise a firm from its products even with the name removed and so carry knowledge of how the firm later did. In an early test the model named a firm from its product list. The ratings were not checked against human raters, and they measure how much work is information work, which is close to AIIE but not the same. The firms are survivors, large and mostly American, the equal weights mean average CARs are not centred on zero, and the index excludes dividends. The portfolio test assumes event-day variance matches the estimation window, although the placebo test checks this and the two agree for Cowork. Daily data cannot show what happened within a day, and with six main tests and many extra ones some small $p$ values will be luck. The comparison with \citet{eisfeldt2026} is limited by the fact that they use a firm-level measure built from job data, a different set of firms and a window of two weeks, any of which could explain why no ChatGPT effect appears here. Lastly, a price change over a few days is the market's guess about future profits and risk, and it may later reverse. It shows what investors believed on those days and not whether they were right.
 
 \section{Conclusion}
 
-Across six AI events, the stock market did not usually price high-exposure firms differently from low-exposure ones. The exception is the Claude Cowork sell-off in February 2026, when firms with the most language-based work lost about \hmlAbsCoworkP{} points against the firms with the least. That result holds across windows, samples, tests and both exposure measures. It is also easy to explain, since the news was about AI doing office tasks. The Nvidia result is weaker and depends on the sample. For ChatGPT, GPT-4, DeepSeek and GPT-6 Astra I find nothing that I can tell apart from chance with this sample and measure.
-
-I think the main lesson is about the measure, not only the market. A score that says which industries could be changed by AI does not say which way investors think the change will go. Market reactions look more like a reaction to a specific kind of news, such as a tool that does office work, than a steady reward for exposure. A better test would use firm-level exposure from job data as \citet{eisfeldt2026} do, a larger sample, and intraday prices.
+Across six AI events the stock market did not usually price high-exposure firms differently from low-exposure ones. The exception is the Claude Cowork sell-off in February 2026, when the firms with the most language-based work lost about \hmlAbsCoworkP{} points against those with the least, a result that holds across windows, samples, tests and both exposure measures and is easy to explain, since the news was about AI doing office tasks. The Nvidia result is weaker and depends on the sample, and nothing can be told apart from chance for ChatGPT, GPT-4, DeepSeek and GPT-6 Astra. The main lesson concerns the measure as much as the market. A score of which industries AI could change does not say which way investors expect the change to go, and reactions look more like responses to specific news, such as a tool that does office work, than a steady reward for exposure. A better test would use firm-level exposure from job data, a larger sample and intraday prices.
 
 \begin{thebibliography}{99}
 \footnotesize
 
 \bibitem[Anthropic(2026a)]{anthropic2026} Anthropic (2026). Cowork plugins. Product announcement, 30 January 2026. \url{https://claude.com/blog/cowork-plugins}
-
-\bibitem[Anthropic(2026b)]{anthropic55} Anthropic (2026). Claude Sonnet 5.5. Announcement, 28 September 2026. \url{https://www.anthropic.com/news/claude-sonnet-5-5}
 
 \bibitem[Aroussi(2026)]{yfinance} Aroussi, R. yfinance, version 1.8.0. \url{https://github.com/ranaroussi/yfinance}
 
@@ -244,15 +161,11 @@ I think the main lesson is about the measure, not only the market. A score that 
 
 \bibitem[Eisfeldt et al.(2026)]{eisfeldt2026} Eisfeldt, A. L., Schubert, G., Zhang, M. B. and Taska, B. (2026). Generative AI and firm values. \textit{The Journal of Finance}, 81(6), 3219-3274. doi:10.1111/jofi.70089. An earlier version is NBER Working Paper 31222.
 
-\bibitem[Eloundou et al.(2024)]{eloundou2024} Eloundou, T., Manning, S., Mishkin, P. and Rock, D. (2024). GPTs are GPTs: Labor market impact potential of LLMs. \textit{Science}, 384(6702), 1306-1308.
-
 \bibitem[Fama et al.(1969)]{fama1969} Fama, E. F., Fisher, L., Jensen, M. C. and Roll, R. (1969). The adjustment of stock prices to new information. \textit{International Economic Review}, 10(1), 1-21.
 
 \bibitem[Federal Reserve(2023)]{fed2023} Board of Governors of the Federal Reserve System (2023). Joint statement by Treasury, Federal Reserve, and FDIC. 12 March 2023. \url{https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312b.htm}
 
 \bibitem[Felten et al.(2021)]{felten2021} Felten, E., Raj, M. and Seamans, R. (2021). Occupational, industry, and geographic exposure to artificial intelligence: A novel dataset and its potential uses. \textit{Strategic Management Journal}, 42(12), 2195-2217.
-
-\bibitem[Felten et al.(2023)]{felten2023} Felten, E., Raj, M. and Seamans, R. (2023). How will language modelers like ChatGPT affect occupations and industries? arXiv:2303.01157. Data at \url{https://github.com/AIOE-Data/AIOE}
 
 \bibitem[Kolari and Pynn{\"o}nen(2010)]{kolari2010} Kolari, J. W. and Pynn{\"o}nen, S. (2010). Event study testing with cross-sectional correlation of abnormal returns. \textit{Review of Financial Studies}, 23(11), 3996-4025.
 

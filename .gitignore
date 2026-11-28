@@ -14,3 +14,7 @@ paper/*.out
 paper/*.bbl
 paper/*.blg
 .DS_Store
+tests/
+pytest.ini
+.pytest_cache/
+.ruff_cache/

@@ -33,7 +33,6 @@ httpcore2==2.16.0
 httpx==0.28.1
 httpx2==2.16.0
 idna==3.20
-iniconfig==2.3.1
 interface_meta==2.0.1
 ipykernel==7.4.0
 ipython==9.18.1
@@ -86,7 +85,6 @@ peewee==4.5.3
 pexpect==4.9.0
 pillow==13.0.0
 platformdirs==4.14.5
-pluggy==1.7.0
 prometheus_client==0.26.0
 prompt_toolkit==3.0.53
 protobuf==7.36.2
@@ -98,7 +96,6 @@ pydantic==2.14.3
 pydantic_core==2.50.4
 Pygments==2.21.0
 pyparsing==3.3.3
-pytest==9.2.0
 python-dateutil==4.0.0
 python-json-logger==4.2.0
 pytz==2026.6
@@ -110,7 +107,6 @@ rfc3339-validator==0.1.4
 rfc3986-validator==0.1.1
 rfc3987-syntax==1.1.0
 rpds-py==2026.9.1
-ruff==0.17.4
 scipy==1.18.1
 Send2Trash==2.1.0
 six==1.17.0
