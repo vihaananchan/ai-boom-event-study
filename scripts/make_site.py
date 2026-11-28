@@ -48,6 +48,7 @@ h3{font:600 16px/1.4 Inter,system-ui,sans-serif;margin:0 0 4px}
 p{margin:0 0 16px;max-width:46em}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:24px 0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;box-shadow:var(--shadow)}
+.card .lab{font:500 12px/1.4 Inter,system-ui,sans-serif;color:var(--ink3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
 .card .num{font:600 32px/1.1 Inter,system-ui,sans-serif;margin-bottom:8px}
 .card .num.neg{color:var(--neg)}
 .card p{font-size:14px;color:var(--ink2);margin:0}
@@ -99,7 +100,7 @@ def html_signed(x, digits=1):
 
 
 def html_p(p):
-    return "&lt;0.001" if p < 0.001 else f"{p:.3f}"
+    return "&lt;&thinsp;0.001" if p < 0.001 else f"{p:.3f}"
 
 
 def figure(name, alt, caption):
@@ -177,9 +178,9 @@ def main():
 <h2 id="short">The short answer</h2>
 <p>Only once. After the Claude Cowork plugins on 3 February 2026, firms with high AI exposure did clearly worse than firms with low exposure. For the other five events, the gap is small enough that random dates could produce it.</p>
 <div class="cards">
-<div class="card"><div class="num neg">{html_signed(cow["car_diff"])} points</div><p>High minus low CAR from day 0 to +3 around the Claude Cowork plugins. Portfolio test p {html_p(cow["p_diff"])}. None of {n_placebo} random dates came close.</p></div>
-<div class="card"><div class="num">{html_signed(nvd["car_diff"])} points</div><p>The Nvidia results event, the nearest of the other five. Portfolio test p {html_p(nvd["p_diff"])}, placebo p {nvd["placebo_p"]:.3f}. It does not hold up across windows and samples.</p></div>
-<div class="card"><div class="num">{n_used} firms</div><p>A random sample of S&amp;P 500 members from November 2022, across six events and two exposure measures.</p></div>
+<div class="card"><div class="lab">Claude Cowork, 3 Feb 2026</div><div class="num neg">{html_signed(cow["car_diff"])} points</div><p>High minus low CAR from day 0 to +3 around the Claude Cowork plugins. Portfolio test p {html_p(cow["p_diff"])}. None of {n_placebo} random dates came close.</p></div>
+<div class="card"><div class="lab">Nvidia results, 25 May 2023</div><div class="num">{html_signed(nvd["car_diff"])} points</div><p>The Nvidia results event, the nearest of the other five. Portfolio test p {html_p(nvd["p_diff"])}, placebo p {nvd["placebo_p"]:.3f}. It does not hold up across windows and samples.</p></div>
+<div class="card"><div class="lab">Sample</div><div class="num">{n_used} firms</div><p>A random sample of S&amp;P 500 members from November 2022, across six events and two exposure measures.</p></div>
 </div>
 </section>
 
