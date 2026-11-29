@@ -1,8 +1,8 @@
 """Map each firm to a Language Modeling AIIE score through SIC and NAICS.
 
 Run with  python -m scripts.exposure
-Needs data/raw/aiie_language_modeling.xlsx (Felten, Raj and Seamans) and the
-Census SIC to NAICS file, data/raw/sic_to_naics_2002.xls.
+Downloads the AIIE file (Felten, Raj and Seamans) and the Census SIC to NAICS file
+into data/raw if they are missing.
 """
 import math
 

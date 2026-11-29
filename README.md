@@ -16,7 +16,7 @@ All numbers come from the files in `data/`. The paper compares the work with Eis
 
 1. Firms are S&P 500 members on 1 November 2022. A random sample of 200 was drawn, stratified by GICS sector with seed 20221101. Yahoo Finance had no usable prices for 2, so 198 are used.
 2. For each firm and event, a market model (firm return on S&P 500 return) is fitted on trading days -130 to -11. Days inside earlier event windows are left out. Abnormal return is actual minus predicted. CAR is the sum over a window. The main window is day 0 to +3. The others are -1 to +5 and 0 to +1.
-3. Exposure is the language modelling AIIE score of Felten, Raj and Seamans, mapped from each firm's SEC SIC code to NAICS. For 84 firms the NAICS industry was chosen by hand and logged.
+3. Exposure is the language modelling AIIE score of Felten, Raj and Seamans (2023), which builds on their 2021 industry method, mapped from each firm's SEC SIC code to NAICS. For 84 firms the NAICS industry was chosen by hand and logged.
 4. The main test is the mean CAR of the top third by exposure minus the bottom third. Its standard error comes from the day to day spread of that gap in the estimation window. A placebo test runs the same thing on 500 random non-event dates.
 5. Regressions of CAR on standardised exposure use HC3 standard errors, with and without sector dummies and an AI supplier flag.
 6. Checks repeat the test without financials, without Nvidia and without AI suppliers, and with the language model measure.
@@ -42,21 +42,27 @@ This was written and tested on Python 3.14.5. Python 3.11 or newer is expected t
 
 ```
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+source .venv/bin/activate
+pip install -r requirements.txt
 cp .env.example .env     # then fill in the two values
 ```
 
-`SEC_USER_AGENT` is a contact string for the SEC, which asks for one on every request. `ANTHROPIC_API_KEY` is only needed to rerun the language model step.
+`SEC_USER_AGENT` is a contact string for the SEC, which asks for one on every request. `ANTHROPIC_API_KEY` is only needed to rerun the language model step. The paper is built with [tectonic](https://tectonic-typesetting.github.io/), which can be installed with `brew install tectonic` on a Mac. It fetches its own LaTeX packages on first use.
 
-To rebuild the results from the raw sources, run `scripts/run_all.sh`. Add `--llm` to rerun the business text download and the language model ratings. Without `--llm` the committed ratings are used.
+To rebuild the results from the raw sources, run `scripts/run_all.sh` with the environment active. It downloads prices, the index member list, the SEC records and the two exposure files below, then runs every analysis step, executes the notebook, builds the PDF with tectonic and writes the summary page with `python -m scripts.make_site`. Add `--llm` to rerun the business text download and the language model ratings, which costs a few dollars. Without `--llm` the committed ratings are used.
 
-To rebuild only the figures, tables and paper from the committed CSV files, run `analysis.ipynb` and then `tectonic paper.tex` inside `paper/`. Raw prices are not needed for that.
+To rebuild only the figures, tables and paper from the committed CSV files, run `analysis.ipynb`, then `tectonic paper.tex` inside `paper/`, then `python -m scripts.make_site`. Raw prices are not needed for that.
+
+Two files are downloaded into `data/raw/` the first time `scripts/exposure.py` runs, if they are missing.
+
+- AIIE scores, language modelling version: <https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Language%20Modeling%20AIOE%20and%20AIIE.xlsx>
+- 1987 SIC to 2002 NAICS concordance, US Census Bureau: <https://www.census.gov/naics/concordances/1987_SIC_to_2002_NAICS.xls>
 
 ## Data and licences
 
 - Prices come from Yahoo Finance through `yfinance`. Yahoo's terms allow personal use only, so raw prices are not in this repository. The scripts cache them in `data/raw/`, which git ignores.
 - S&P 500 members come from `fja05680/sp500` (MIT licence).
-- AIIE scores come from the `AIOE-Data/AIOE` repository of Felten, Raj and Seamans, which has no licence file. Felten, Raj and Seamans (2021) should be cited when reusing the mapped scores in `data/exposure.csv`.
+- AIIE scores come from the `AIOE-Data/AIOE` repository of Felten, Raj and Seamans, which has no licence file. Felten, Raj and Seamans (2023), "How will Language Modelers like ChatGPT Affect Occupations and Industries?" (arXiv:2303.01157), is the source of the language modelling scores, and their 2021 paper in the *Strategic Management Journal* (42(12), 2195-2217) is the source of the general method. Both should be cited when reusing the mapped scores in `data/exposure.csv`.
 - The SIC to NAICS file is the 1987 SIC to 2002 NAICS concordance from the US Census Bureau.
 - Business descriptions come from SEC filings. The text is cached in `data/raw/business/` and not committed.
 - Fonts in `paper/fonts/` are Source Serif 4 and Inter, both under the SIL Open Font Licence. The licences are next to the files.

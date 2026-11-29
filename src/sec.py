@@ -13,13 +13,13 @@ GAP = 0.15
 
 def load_env():
     env = {}
-    for path in (ROOT / ".env",):
-        if path.exists():
-            for line in path.read_text().splitlines():
-                line = line.strip()
-                if line and not line.startswith("#") and "=" in line:
-                    key, value = line.split("=", 1)
-                    env.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+    path = ROOT / ".env"
+    if path.exists():
+        for line in path.read_text().splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                key, value = line.split("=", 1)
+                env.setdefault(key.strip(), value.strip().strip('"').strip("'"))
     return env
 
 

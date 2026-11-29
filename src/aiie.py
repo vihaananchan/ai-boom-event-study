@@ -3,11 +3,26 @@ import re
 
 import pandas as pd
 
+import requests
+
 from src.config import RAW
+
+AIIE_URL = "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Language%20Modeling%20AIOE%20and%20AIIE.xlsx"
+CONCORDANCE_URL = "https://www.census.gov/naics/concordances/1987_SIC_to_2002_NAICS.xls"
+
+
+def fetch(path, url):
+    """Download a file into data/raw if it is not there yet."""
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+        r.raise_for_status()
+        path.write_bytes(r.content)
+    return path
 
 
 def load_aiie():
-    a = pd.read_excel(RAW / "aiie_language_modeling.xlsx", sheet_name="LM AIIE", dtype={"NAICS": str})
+    a = pd.read_excel(fetch(RAW / "aiie_language_modeling.xlsx", AIIE_URL), sheet_name="LM AIIE", dtype={"NAICS": str})
     a = a.rename(columns={"NAICS Description": "desc", "Language Modeling AIIE": "aiie"})
     a["code"] = a["NAICS"].str[:4]
     covers = []
@@ -24,7 +39,7 @@ def load_aiie():
 
 
 def load_concordance():
-    c = pd.read_excel(RAW / "sic_to_naics_2002.xls", dtype=str, engine="xlrd")
+    c = pd.read_excel(fetch(RAW / "sic_to_naics_2002.xls", CONCORDANCE_URL), dtype=str, engine="xlrd")
     c.columns = ["sic", "sic_title", "naics", "naics_title"]
     c = c.dropna(subset=["sic", "naics"])
     c["sic"] = c["sic"].str.strip().str.zfill(4)

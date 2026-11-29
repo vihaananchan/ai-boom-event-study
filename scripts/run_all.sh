@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild everything from scratch. Needs network access, the keys in .env, and about three minutes of price downloads.
+# Rebuild everything from scratch. Run it with the virtual environment active. Needs network access, the keys in .env, and about three minutes of price downloads.
 # The language model step costs a few dollars, so it is left out unless you pass --llm.
 set -e
 python -m scripts.universe
@@ -17,3 +17,4 @@ fi
 python -m scripts.llm_tests
 jupyter nbconvert --to notebook --execute --inplace analysis.ipynb
 (cd paper && tectonic paper.tex)
+python -m scripts.make_site
